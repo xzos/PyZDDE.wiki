@@ -1,4 +1,3 @@
-
 ### <font color="#AD0000">DOWNLOADING THE PyZDDE CODE:</font>
 
 Please note that currently the PyZDDE toolbox is NOT in the form of a conventional Python package. In order to use it, please download the toolbox to a local directory. See the following set of instructions on how to quickly start using PyZDDE.
@@ -76,7 +75,7 @@ Once the PyZDDE path has been added to the Python search-path, please <b>start Z
 
 We will quickly run an example present in the PyZDDE/Examples directory called the "plotSpiralSpot.py". It is a similar to the example that one sees when using [MZDDE](http://kb-en.radiantzemax.com/Knowledgebase/How-to-Talk-to-Zemax-from-MATLAB) (the Matlab Zemax Dynamic Data Exchange Toolbox written by Derek Griffith) for the first time. 
 
-The example demonstrate the *spiralSpot()* convenience function in PyZDDE. The spiralSpot() produces a series of *x*,*y* values of rays traced in a spiral over the entrance pupil to any other surface specified (the image surface in this example).
+The example demonstrate the *spiralSpot()* convenience function in PyZDDE. The spiralSpot() produces a series of x,y values of rays traced in a spiral over the entrance pupil to any other surface specified (the image surface in this example).
 
 Note that it may take about 5 seconds (depending on your system) to generate the plot shown below, in which 18000 rays (6000 for each wavelength) are plotted, one ray per DDE call. You may consider plotting fewer rays for the first try (change "rays = 6000" in the code to something fewer.)
 
