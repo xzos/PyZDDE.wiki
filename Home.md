@@ -1,1 +1,89 @@
-Welcome to the PyZDDE wiki!
+
+### <font color="#AD0000">DOWNLOADING THE PyZDDE CODE:</font>
+
+Please note that currently the PyZDDE toolbox is NOT in the form of a conventional Python package. In order to use it, please download the toolbox to a local directory. See the following set of instructions on how to quickly start using PyZDDE.
+
+1. Link to PyZDDE repository @ GitHub https://github.com/indranilsinharoy/PyZDDE
+
+2. Download (from the above link) a zipped copy by clicking on "ZIP" as shown in the following figure:
+
+  ![Github download panel](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image.png)
+
+3. For the purpose of this example, we are going to unzip the PyZDDE toolbox under <font color='blue'><b>C:\ </b></font> drive. You may unzip it to any other directory of your choice. 
+
+4. Rename "PyZDDE-master" to "PyZDDE"
+ 
+  ![Rename folder](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B1%5D.png)
+
+
+  The unzipped directory structure of <font color='blue'><b>C:\PyZDDE</b></font> looks similar to the following picture (please note that few more files might have been added since this note was created):
+
+  ![folder structure](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B2%5D.png) 
+     
+
+
+### <font color="#AD0000">USING PyZDDE:</font>
+
+In order to use PyZDDE in your code, you need to import the pyzdde module. This requires that the Python interpreter is able to find PyZDDE in its search path. Normally when python packages are installed, they are added to the site-packages directory inside the main python directory (for example, in <font color='blue'>C:\Python27\Lib\site-packages\ </font>).
+
+Since the current version of PyZDDE toolbox is not "distributable" (something for the future), you need to tell the Python interpreter about where to find PyZDDE before the interpreter can import it. There are at least two ways of doing this, as I have described below. 
+
+
+* [<font color='red'>Option 1</font>]: If you are using an IDE such as [Spyder IDE](https://code.google.com/p/spyderlib/), [PyScripter IDE](https://code.google.com/p/pyscripter/), etc., you should be able to add the path-to-the-PyZDDE directory to the Python Path. For example, in PyScripter, select <font color='blue'>Tools -> Pythn Path ...</font> Then add the path (which is C:\PyZDDE, if you downloaded and unzipped PyZDDE here) to the list of file paths as shown in the following two figures.
+
+  ![Python Path in PyScripter1](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B3%5D.png)
+          
+  Add the path to the list of paths in PyScripter. 
+
+       ![Python Path in PyScripter2](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B4%5D.png)
+          
+  Similarly, in Spyder, you can do the same by selecting <font color="blue">Tools -> PYTHONPATH manager</font>. Then add the path as shown in the following two figures.
+
+    ![Python Path in Spyder1](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B5%5D.png)
+
+  ![Python Path in Spyder2](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B6%5D.png)
+
+
+* [<font color='red'>Option 2</font>]: If for any reason, you are unable to add the PyZDDE path to the Python search-path in you editor, use the following boilerplate code (shown below within the starred lines) to add the PyZDDE path at the beginning of each of your code files. You need to add this bit of code to each file as the PyZDDE path is not added permanently to the Python search-path. 
+
+```python
+#**************** Add PyZDDE to Python search path **********
+import sys
+PyZDDEPath = 'C:\PyZDDE'  # Assuming PyZDDE was unzipped here!
+  
+if PyZDDEPath not in sys.path:
+    sys.path.append(PyZDDEPath)
+#************************************************************
+   
+import pyzdde
+import zemaxoperands as zo
+import zemaxbuttons  as zb
+
+#Create a PyZDDE object
+link0 = pyzdde.PyZDDE()
+
+#Initiate the DDE link
+status = link0.zDDEInit()
+```
+   
+Although the above processes seem a little kludgey, I think they are nice options as they don't modify any current python system settings.
+
+Note that this process of manually adding the PyZDDE path is temporary. Once the first "distribution" version is ready, the path need not be added explicitly.   
+
+#### <font color="#AD0000">Example:</font>
+
+Once the PyZDDE path has been added to the Python search-path, please <b>start Zemax</b>.
+
+We will quickly run an example present in the PyZDDE/Examples directory called the "plotSpiralSpot.py". It is a similar to the example that one sees when using [MZDDE](http://kb-en.radiantzemax.com/Knowledgebase/How-to-Talk-to-Zemax-from-MATLAB) (the Matlab Zemax Dynamic Data Exchange Toolbox written by Derek Griffith) for the first time. 
+
+The example demonstrate the *spiralSpot()* convenience function in PyZDDE. The spiralSpot() produces a series of *x*,*y* values of rays traced in a spiral over the entrance pupil to any other surface specified (the image surface in this example).
+
+Note that it may take about 5 seconds (depending on your system) to generate the plot shown below, in which 18000 rays (6000 for each wavelength) are plotted, one ray per DDE call. You may consider plotting fewer rays for the first try (change "rays = 6000" in the code to something fewer.)
+
+
+Running the code show generate a plot as shown below:
+
+  ![spiral spot](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B7%5D.png)
+
+
+     
