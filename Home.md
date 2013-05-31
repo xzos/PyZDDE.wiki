@@ -82,7 +82,7 @@ Note that it may take about 5 seconds (depending on your system) to generate the
 
 Running the code show generate a plot as shown below:
 
-  ![spiral spot](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B7%5D.png)
+  ![spiral spot](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B72%5D.png)
 
 
      
