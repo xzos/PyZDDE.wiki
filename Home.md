@@ -1,4 +1,6 @@
-### <font color="#AD0000">DOWNLOADING THE PyZDDE CODE:</font>
+## <font color="#FF6347">Getting started:</font>
+
+### <font color="#8BB82D">Downloading the PyZDDE Code:</font>
 
 Please note that currently the PyZDDE toolbox is NOT in the form of a conventional Python package. In order to use it, please download the toolbox to a local directory. See the following set of instructions on how to quickly start using PyZDDE.
 
@@ -21,7 +23,7 @@ Please note that currently the PyZDDE toolbox is NOT in the form of a convention
      
 
 
-### <font color="#AD0000">USING PyZDDE:</font>
+### <font color="#8BB82D">Using PyZDDE:</font>
 
 In order to use PyZDDE in your code, you need to import the pyzdde module. This requires that the Python interpreter is able to find PyZDDE in its search path. Normally when python packages are installed, they are added to the site-packages directory inside the main python directory (for example, in <font color='blue'>C:\Python27\Lib\site-packages\ </font>).
 
@@ -69,7 +71,7 @@ Although the above processes seem a little kludgey, I think they are nice option
 
 Note that this process of manually adding the PyZDDE path is temporary. Once the first "distribution" version is ready, the path need not be added explicitly.   
 
-#### <font color="#AD0000">Example:</font>
+#### <font color="#1E90FF">Example:</font>
 
 Once the PyZDDE path has been added to the Python search-path, please <b>start Zemax</b>.
 
