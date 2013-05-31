@@ -1,3 +1,9 @@
+Welcome to the Wiki page of PyZDDE.
+
+## <font color="#FF6347">Index:</font>
+
+Getting Started
+
 ## <font color="#FF6347">Getting started:</font>
 
 ### <font color="#8BB82D">Downloading the PyZDDE Code:</font>
