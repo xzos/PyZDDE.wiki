@@ -1,4 +1,4 @@
-## <font color="#FF6347">Using PyZDDE interactively in an IPython QtConsole</font>
+## <font color="#FF6347">Using PyZDDE interactively in IPython QtConsole</font>
 
 
 The following are few screenshots that demonstrates how one may use PyZDDE to interact with ZEMAX from an IPython QtConsole. 
