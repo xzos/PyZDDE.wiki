@@ -13,7 +13,7 @@ Please note that currently the PyZDDE toolbox is NOT in the form of a convention
 
 1. Link to PyZDDE repository @ GitHub https://github.com/indranilsinharoy/PyZDDE
 
-2. Download (from the above link) a zipped copy by clicking on "ZIP" as shown in the following figure:
+2. Download a zipped copy of PyZDDE from the above link by clicking on "ZIP" as shown in the following figure (UPDATE: The "ZIP" download link has been moved from the top to the right side):
 
   ![Github download panel](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image.png)
 
