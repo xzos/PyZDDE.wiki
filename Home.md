@@ -3,7 +3,7 @@ Welcome to the Wiki page of PyZDDE.
 ## <font color="#FF6347">Index</font>
 
 * [Getting started](https://github.com/indranilsinharoy/PyZDDE/wiki#getting-started)
-* [Using PyZDDE interactively]
+* [Using PyZDDE interactively](https://github.com/indranilsinharoy/PyZDDE/wiki/Using-PyZDDE-interactively)
 
 ## <font color="#FF6347">Getting started</font>
 
