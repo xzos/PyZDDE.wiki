@@ -4,6 +4,7 @@ Welcome to the Wiki page of PyZDDE.
 
 * [Getting started](https://github.com/indranilsinharoy/PyZDDE/wiki#getting-started)
 * [Using PyZDDE interactively](https://github.com/indranilsinharoy/PyZDDE/wiki/Using-PyZDDE-interactively)
+* [Using PyZDDE with IPython webnotebook]
 
 ## <font color="#FF6347">Getting started</font>
 
