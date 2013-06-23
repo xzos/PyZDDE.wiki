@@ -71,8 +71,9 @@ import zemaxbuttons  as zb
 #Create a PyZDDE object
 link0 = pyzdde.PyZDDE()
 
-#Initiate the DDE link
-status = link0.zDDEInit()
+try:
+    #Initiate the DDE link
+    status = link0.zDDEInit()
 ```
    
 Although the above processes seem a little kludgey, I think they are nice options as they don't modify any current python system settings.
@@ -83,9 +84,9 @@ Note that this process of manually adding the PyZDDE path is temporary. Once the
 
 Once the PyZDDE path has been added to the Python search-path, please <b>start Zemax</b>.
 
-We will quickly run an example present in the PyZDDE/Examples directory called the "plotSpiralSpot.py". It is a similar to the example that one sees when using [MZDDE](http://kb-en.radiantzemax.com/Knowledgebase/How-to-Talk-to-Zemax-from-MATLAB) (the Matlab Zemax Dynamic Data Exchange Toolbox written by Derek Griffith) for the first time. 
+We will quickly run an example present in the PyZDDE/Examples directory called the `plotSpiralSpot.py`. It is a similar to the example that one sees when using [MZDDE](http://kb-en.radiantzemax.com/Knowledgebase/How-to-Talk-to-Zemax-from-MATLAB) (the Matlab Zemax Dynamic Data Exchange Toolbox written by Derek Griffith) for the first time. 
 
-The example demonstrate the *spiralSpot()* convenience function in PyZDDE. The spiralSpot() produces a series of x,y values of rays traced in a spiral over the entrance pupil to any other surface specified (the image surface in this example).
+The example demonstrate the `zSpiralSpot()` convenience function in PyZDDE. The `zSpiralSpot()` produces a series of x,y values of rays traced in a spiral over the entrance pupil to any other surface specified (the image surface in this example).
 
 Note that it may take about 5 seconds (depending on your system) to generate the plot shown below, in which 18000 rays (6000 for each wavelength) are plotted, one ray per DDE call. You may consider plotting fewer rays for the first try (change "rays = 6000" in the code to something fewer.)
 
