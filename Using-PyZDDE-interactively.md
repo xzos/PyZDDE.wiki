@@ -1,0 +1,13 @@
+## <font color="#FF6347">Using PyZDDE interactively in an IPython QtConsole</font>
+
+
+The following are few screenshots that demonstrates how one may use PyZDDE to interact with ZEMAX from an IPython QtConsole. 
+
+
+![InteractiveDemoImg01](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/InteractiveDemoImg01.png)
+![InteractiveDemoImg02](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/InteractiveDemoImg02.png)
+![InteractiveDemoImg03](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/InteractiveDemoImg03.png)
+![InteractiveDemoImg04](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/InteractiveDemoImg04.png)
+![InteractiveDemoImg05](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/InteractiveDemoImg05.png)
+![InteractiveDemoImg06](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/InteractiveDemoImg06.png)
+![InteractiveDemoImg07](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/InteractiveDemoImg07.png)
