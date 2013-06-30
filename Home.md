@@ -16,6 +16,9 @@ Please note that currently the PyZDDE toolbox is NOT in the form of a convention
 
 2. Download a zipped copy of PyZDDE from the above link by clicking on "ZIP" as shown in the following figure (UPDATE: The "ZIP" download link has been moved from the top to the right side):
 
+  or just click here: [**<font color="#FF1493">DOWNLOAD</font>**] 
+(https://github.com/indranilsinharoy/PyZDDE/archive/master.zip)
+
   ![Github download panel](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image.png)
 
 3. For the purpose of this example, we are going to unzip the PyZDDE toolbox under <font color='blue'><b>C:\ </b></font> drive. You may unzip it to any other directory of your choice. 
