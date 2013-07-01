@@ -9,5 +9,8 @@ The following are few screenshots that demonstrates how one may use PyZDDE to in
 ![InteractiveDemoImg03](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/InteractiveDemoImg03.png)
 ![InteractiveDemoImg04](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/InteractiveDemoImg04.png)
 ![InteractiveDemoImg05](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/InteractiveDemoImg05.png)
+
+The following figures have been updated to show the color coded operand and button code lists.
+
 ![InteractiveDemoImg06](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/InteractiveDemoImg06.png)
 ![InteractiveDemoImg07](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/InteractiveDemoImg07.png)
