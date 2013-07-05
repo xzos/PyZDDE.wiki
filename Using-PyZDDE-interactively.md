@@ -3,7 +3,16 @@
 
 The following are few screenshots that demonstrates how one may use PyZDDE to interact with ZEMAX from an IPython QtConsole. 
 
+[<font color='red'>UPDATE</font>]
+Please note that in the current version of PyZDDE, the files have been reorganized. So the proper way to import `pyzdde` is as follows:
 
+```python
+import pyzdde.zdde as pyz
+import pyzdde.zcodes.zemaxoperands as zo
+import pyzdde.zcodes.zemaxbuttons as zb
+# Create an instance of PyZDDE object:
+link = pyz.PyZDDE()
+```
 ![InteractiveDemoImg01](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/InteractiveDemoImg01.png)
 ![InteractiveDemoImg02](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/InteractiveDemoImg02.png)
 ![InteractiveDemoImg03](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/InteractiveDemoImg03.png)
