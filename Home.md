@@ -67,12 +67,12 @@ if PyZDDEPath not in sys.path:
     sys.path.append(PyZDDEPath)
 #************************************************************
    
-import pyzdde
-import zemaxoperands as zo
-import zemaxbuttons  as zb
+import pyzdde.zdde as pyz
+import pyzdde.zcodes.zemaxoperands as zo # (if required)
+import pyzdde.zcodes.zemaxbuttons  as zb # (if required)
 
 #Create a PyZDDE object
-link0 = pyzdde.PyZDDE()
+link0 = pyz.PyZDDE()
 
 try:
     #Initiate the DDE link
