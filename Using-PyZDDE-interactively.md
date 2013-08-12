@@ -4,7 +4,7 @@
 The following are few screenshots that demonstrates how one may use PyZDDE to interact with ZEMAX from an IPython QtConsole. 
 
 [<font color='red'>UPDATE</font>]
-Please note that in the current version of PyZDDE, the files have been reorganized. So the proper way to import `pyzdde` is as follows:
+Please note that in the current version of PyZDDE, the files have been reorganized. So the proper way to import `pyzdde` is as follows (and discard In[1] through In[4] in the screen-shots below):
 
 ```python
 import pyzdde.zdde as pyz
