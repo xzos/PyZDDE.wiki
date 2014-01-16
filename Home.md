@@ -14,7 +14,7 @@ Please note that currently the PyZDDE toolbox is NOT in the form of a convention
 
 1. Link to PyZDDE repository @ GitHub https://github.com/indranilsinharoy/PyZDDE
 
-2. Download a zipped copy of PyZDDE from the above link by clicking on "ZIP" as shown in the following figure (UPDATE: The "ZIP" download link has been moved from the top to the right side):
+2. Download a zipped copy of PyZDDE from the above link by clicking on "DOWNLOAD ZIP" as shown in the following figure:
 
   or just click here: [**<font color="#FF1493">DOWNLOAD</font>**] 
 (https://github.com/indranilsinharoy/PyZDDE/archive/master.zip)
@@ -41,7 +41,7 @@ In order to use PyZDDE in your code, you need to import the pyzdde module. This 
 Since the current version of PyZDDE toolbox is not "distributable" (something for the future), you need to tell the Python interpreter about where to find PyZDDE before the interpreter can import it. There are at least two ways of doing this, as I have described below. 
 
 
-* [<font color='red'>Option 1</font>]: If you are using an IDE such as [Spyder IDE](https://code.google.com/p/spyderlib/), [PyScripter IDE](https://code.google.com/p/pyscripter/), etc., you should be able to add the path-to-the-PyZDDE directory to the Python Path. For example, in PyScripter, select <font color='blue'>Tools -> Pythn Path ...</font> Then add the path (which is C:\PyZDDE, if you downloaded and unzipped PyZDDE here) to the list of file paths as shown in the following two figures.
+* [<font color='red'>Option 1</font>]: If you are using an IDE such as [Spyder IDE](https://code.google.com/p/spyderlib/), [PyScripter IDE](https://code.google.com/p/pyscripter/), etc., you should be able to add the path-to-the-PyZDDE directory to the Python Path. For example, in PyScripter, select <font color='blue'>Tools -> Python Path ...</font> Then add the path (which is C:\PyZDDE, if you downloaded and unzipped PyZDDE here) to the list of file paths as shown in the following two figures.
 
   ![Python Path in PyScripter1](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B3%5D.png)
           
