@@ -38,10 +38,12 @@ Please note that currently the PyZDDE toolbox is NOT in the form of a convention
 
 In order to use PyZDDE in your code, you need to import the pyzdde module. This requires that the Python interpreter is able to find PyZDDE in its search path. Normally when python packages are installed, they are added to the site-packages directory inside the main python directory (for example, in <font color='blue'>C:\Python27\Lib\site-packages\ </font>).
 
-Since the current version of PyZDDE toolbox is not "distributable" (something for the future), you need to tell the Python interpreter about where to find PyZDDE before the interpreter can import it. There are at least two ways of doing this, as I have described below. 
+Since the current version of PyZDDE toolbox is not "distributable" (something for the future), you need to tell the Python interpreter about where to find PyZDDE before the interpreter can import it. You can do this in few ways of doing this; I am described three here, please use the one suitable for your configuration (I use option 1): 
 
 
-* [<font color='red'>Option 1</font>]: If you are using an IDE such as [Spyder IDE](https://code.google.com/p/spyderlib/), [PyScripter IDE](https://code.google.com/p/pyscripter/), etc., you should be able to add the path-to-the-PyZDDE directory to the Python Path. For example, in PyScripter, select <font color='blue'>Tools -> Python Path ...</font> Then add the path (which is C:\PyZDDE, if you downloaded and unzipped PyZDDE here) to the list of file paths as shown in the following two figures.
+* [<font color='red'>Option 1</font>]: If you are using the Scientific Python distribution EPD/Canopy or WinPython, then create a Windows environment variable called 'PYTHONPATH' and set its value to the directory where the PyZDDE folder resides (for example, C:\PyZDDE). To verify whether or not the Python interpreter is able to see this path or not, open the IPythonQtConsole (or another Python shell), import the systems module (`import sys`) and list the path (`sys.path`).   
+
+* [<font color='red'>Option 2</font>]: If you are using an IDE such as [Spyder IDE](https://code.google.com/p/spyderlib/), [PyScripter IDE](https://code.google.com/p/pyscripter/), etc., you should be able to add the path-to-the-PyZDDE directory to the Python Path. For example, in PyScripter, select <font color='blue'>Tools -> Python Path ...</font> Then add the path (which is C:\PyZDDE, if you downloaded and unzipped PyZDDE here) to the list of file paths as shown in the following two figures.
 
   ![Python Path in PyScripter1](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B3%5D.png)
           
@@ -56,7 +58,7 @@ Since the current version of PyZDDE toolbox is not "distributable" (something fo
   ![Python Path in Spyder2](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B6%5D.png)
 
 
-* [<font color='red'>Option 2</font>]: If for any reason, you are unable to add the PyZDDE path to the Python search-path in you editor, use the following boilerplate code (shown below within the starred lines) to add the PyZDDE path at the beginning of each of your code files. You need to add this bit of code to each file as the PyZDDE path is not added permanently to the Python search-path. 
+* [<font color='red'>Option 3</font>]: If for any reason, you are unable to add the PyZDDE path to the Python search-path in you editor, use the following boilerplate code (shown below within the starred lines) to add the PyZDDE path at the beginning of each of your code files. You need to add this bit of code to each file as the PyZDDE path is not added permanently to the Python search-path. 
 
 ```python
 #**************** Add PyZDDE to Python search path **********
