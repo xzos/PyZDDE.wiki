@@ -38,7 +38,7 @@ Please note that currently the PyZDDE toolbox is NOT in the form of a convention
 
 In order to use PyZDDE in your code, you need to import the pyzdde module. This requires that the Python interpreter is able to find PyZDDE in its search path. Normally when python packages are installed, they are added to the site-packages directory inside the main python directory (for example, in <font color='blue'>C:\Python27\Lib\site-packages\ </font>).
 
-Since the current version of PyZDDE toolbox is not "distributable" (something for the future), you need to tell the Python interpreter about where to find PyZDDE before the interpreter can import it. You can do this in few ways of doing this; I am described three here, please use the one suitable for your configuration (I use option 1): 
+Since the current version of PyZDDE toolbox is not "distributable" (something for the future), you need to tell the Python interpreter about where to find PyZDDE before the interpreter can import it. This can be done in several different ways. I am described three here; please use the one suitable for your configuration (I use option 1 along with WinPython 2.7.x, 64-bit): 
 
 
 * [<font color='red'>Option 1</font>]: If you are using the Scientific Python distribution EPD/Canopy or WinPython, then create a Windows environment variable called 'PYTHONPATH' and set its value to the directory where the PyZDDE folder resides (for example, C:\PyZDDE). To verify whether or not the Python interpreter is able to see this path or not, open the IPythonQtConsole (or another Python shell), import the systems module (`import sys`) and list the path (`sys.path`).   
