@@ -85,6 +85,11 @@ Although the above processes seem a little kludgey, I think they are nice option
 
 Note that this process of manually adding the PyZDDE path is temporary. Once the first "distribution" version is ready, the path need not be added explicitly.   
 
+### <font color="#8BB82D">Other settings</font>
+
+1. In order to push lenses from the ZEMAX server into the LDE, please enable the option "Allow Extensions to Push Lenses", under File->Preferences->Editors tab.
+2. Please set the text file encoding to "ANSI" under File->Preferences->Miscellaneous tab. In future versions Unicode will be supported.
+ 
 #### <font color="#1E90FF">Example</font>
 
 Once the PyZDDE path has been added to the Python search-path, please <b>start Zemax</b>.
