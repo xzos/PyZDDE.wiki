@@ -7,6 +7,7 @@ Welcome to the Wiki page of PyZDDE.
 * [Using PyZDDE with IPython notebook] (https://github.com/indranilsinharoy/PyZDDE/wiki/IPython-notebook)
 
 ## <font color="#FF6347">Getting started</font>
+[**Disclaimer:** _The amount of text which you see in this page is not proportional to the amount of work required for getting started. The instructions here are as detailed as possible; the actual time of getting started is just a small fraction of the amount of text you see here_.]
 
 ### <font color="#8BB82D">Downloading the PyZDDE Code</font>
 
