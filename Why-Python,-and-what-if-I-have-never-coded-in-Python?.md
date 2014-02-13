@@ -1,0 +1,18 @@
+
+Caution for non-converts: Python is highly **CONTAGIOUS**. It is highly **ADDITIVE **too; once used, it is hard to turn away!
+
+
+**TL;DR -** Exponential return on investment
+
+* Python is a beautiful and efficient language
+* It is great for both general purpose applications and for numerical computing
+* Free (as in beer) and open-source
+* Easily interface with high-level and low-level languages (e.g. C, FORTRAN)
+* Availability of endless tools, growing ecosystem
+* Large community of active, friendly developers and users
+* One of the easiest language to learn, yet very powerful to do almost anything
+
+If you new to the scientific Python ecosystem, you can get a quick overview, and recommended getting started tutorials, videos, etc. in [Python for Scientific Computing – a collection of resources](http://indranilsinharoy.com/2013/01/06/python-for-scientific-computing-a-collection-of-resources/), and many other resources in the web.
+
+Realistically, for a complete newbie in Python it may take about 3 hours of basic Python training to start using PyZDDE. Python is that simple!
+ 
