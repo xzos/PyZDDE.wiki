@@ -1,4 +1,4 @@
-Caution for non-converts: Python is highly **CONTAGIOUS**. It is highly **ADDITIVE ** too; once used, it is hard to turn away!
+Caution for non-converts: Python is highly **CONTAGIOUS**. It is highly **ADDICTIVE** too; once used, it is hard to turn away!
 
 
 **TL;DR -** Exponential return on investment
