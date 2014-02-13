@@ -5,6 +5,7 @@ Welcome to the Wiki page of PyZDDE.
 * [Getting started](https://github.com/indranilsinharoy/PyZDDE/wiki#getting-started)
 * [Using PyZDDE interactively](https://github.com/indranilsinharoy/PyZDDE/wiki/Using-PyZDDE-interactively)
 * [Using PyZDDE with IPython notebook] (https://github.com/indranilsinharoy/PyZDDE/wiki/IPython-notebook)
+* [Why Python, and what if I have never coded in Python?](https://github.com/indranilsinharoy/PyZDDE/wiki/Why-Python,-and-what-if-I-have-never-coded-in-Python%3F)
 
 ## <font color="#FF6347">Getting started</font>
 [**Disclaimer:** _The amount of text which you see in this page is not proportional to the amount of work required for getting started. The instructions here are as detailed as possible; the actual time of getting started is just a small fraction of the amount of text you see here_.]
