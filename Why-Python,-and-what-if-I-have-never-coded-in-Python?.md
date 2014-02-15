@@ -17,4 +17,7 @@ Caution for non-converts: Python is highly **CONTAGIOUS**. It is highly **ADDICT
 The scientific Python ecosystem is vibrant and growing. You can get a quick overview, recommended getting started tutorials, links to videos and blogs etc. in [Python for Scientific Computing – a collection of resources](http://indranilsinharoy.com/2013/01/06/python-for-scientific-computing-a-collection-of-resources/), and many other resources in the web.
 
 
+**Other related resources**
+
+[Ipython in-depth: high-productivity interactive and parallel python](http://www.youtube.com/watch?v=2G5YTlheCbw&list=PL9641A39937BFB1BD&index=38&feature=plpp_video) (Pycon US 2012 by Fernando Perez, Brian Granger and Min Ragan-Kelley). If you are new to IPython and the IPython notebook, you can quickly get a sense of what it is all about and its powerful features.
  
