@@ -92,6 +92,25 @@ Note that this process of manually adding the PyZDDE path is temporary. Once the
 
 1. In order to push lenses from the ZEMAX server into the LDE, please enable the option "Allow Extensions to Push Lenses", under File->Preferences->Editors tab.
 2. Please set the text file encoding to "ANSI" under File->Preferences->Miscellaneous tab. In future versions Unicode will be supported.
+
+### <font color="#8BB82D">Brief description about the communication process</font>
+Zemax maintains a separate copy of a lens in the DDE server and all processing/modifications using any external application (including Python/PyZDDE) is done to the lens residing in the DDE server. The lens (if any) in the LDE is not modified by the DDE calls. One can of course move the lens in the DDE server to the LDE (using `zPushLens`) or move the lens in the LDE to the DDE server (using `zGetRefresh`).
+
+The basic sequence of steps for accessing ZEMAX (the DDE server) from Python (the DDE client) are as follows:
+
+1. Start the ZEMAX application.
+
+2. Import the `zdde` module (`import pyzdde.zdde as pyz`) and create a PyZDDE object (`link = pyz.PyZDDE()`) in a Python script, IPython QtConsole (interactive environment) or IPython notebook.
+
+3. Initiate the DDE link from Python using the `zDDEInit()` method of the PyZDDE object.
+
+4. Now, if you want to work with a lens in the LDE, use `zGetRefresh` to copy the lens from the LDE to the DDE server. Else, load a ZEMAX lens file directly into the DDE server using the function `zLoadFile`. You can of course build an optical system from scratch entirely through PyZDDE.
+
+5. Once all calculations (depending on the application) have completed, use `zDDEClose` to terminate the DDE communication.
+
+The figure below illustrates the above process.
+
+![schematic of DDE communication](https://raw2.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/ZemaxDDEServerLDE.png)
  
 #### <font color="#1E90FF">Example</font>
 
