@@ -52,7 +52,7 @@ Since the current version of PyZDDE toolbox is not "distributable" (something fo
           
   Add the path to the list of paths in PyScripter. 
 
-       ![Python Path in PyScripter2](https://raw2.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image04.png)
+  ![Python Path in PyScripter2](https://raw2.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image04.png)
           
   Similarly, in Spyder, you can do the same by selecting <font color="blue">Tools -> PYTHONPATH manager</font>. Then add the path as shown in the following two figures.
 
