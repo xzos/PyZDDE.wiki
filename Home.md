@@ -110,7 +110,7 @@ The basic sequence of steps for accessing ZEMAX (the DDE server) from Python (th
 
 The figure below illustrates the above process.
 
-![schematic of DDE communication](https://raw2.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/ZemaxDDEServerLDE.png)
+![schematic of DDE communication](https://raw2.github.com/indranilsinharoy/PyZDDE/working/Doc/Images/ZemaxDDEServerLDE.png)
  
 #### <font color="#1E90FF">Example</font>
 
