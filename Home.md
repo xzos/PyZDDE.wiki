@@ -1,6 +1,6 @@
 Welcome to the Wiki page of PyZDDE.
 
-## <font color="#FF6347">Index</font>
+## Index
 
 * [Getting started](https://github.com/indranilsinharoy/PyZDDE/wiki#getting-started)
 * [Using PyZDDE interactively](https://github.com/indranilsinharoy/PyZDDE/wiki/Using-PyZDDE-interactively)
@@ -8,10 +8,10 @@ Welcome to the Wiki page of PyZDDE.
 * [Why Python, and what if I have never coded in Python?](https://github.com/indranilsinharoy/PyZDDE/wiki/Why-Python,-and-what-if-I-have-never-coded-in-Python%3F)
 * [News and updates](https://github.com/indranilsinharoy/PyZDDE/wiki/News-and-updates)
 
-## <font color="#FF6347">Getting started</font>
+## Getting started
 [**Disclaimer:** _The amount of text which you see in this page is not proportional to the amount of work required for getting started. The instructions here are as detailed as possible; the actual time of getting started is just a small fraction of the amount of text you see here_.]
 
-### <font color="#8BB82D">Downloading the PyZDDE Code</font>
+### Downloading the PyZDDE Code
 
 Please note that currently the PyZDDE toolbox is NOT in the form of a conventional Python package. In order to use it, please download the toolbox to a local directory. See the following set of instructions on how to quickly start using PyZDDE.
 
@@ -19,7 +19,7 @@ Please note that currently the PyZDDE toolbox is NOT in the form of a convention
 
 2. Download a zipped copy of PyZDDE from the above link by clicking on "DOWNLOAD ZIP" as shown in the following figure:
 
-  or just click here: [**<font color="#FF1493">DOWNLOAD</font>**] 
+  or just click here: [**DOWNLOAD**] 
 (https://github.com/indranilsinharoy/PyZDDE/archive/master.zip)
 
   ![Github download panel](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image.png)
@@ -28,16 +28,16 @@ Please note that currently the PyZDDE toolbox is NOT in the form of a convention
 
 4. Rename "PyZDDE-master" to "PyZDDE"
  
-  ![Rename folder](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B1%5D.png)
+  ![Rename folder](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image01.png)
 
 
   The unzipped directory structure of <font color='blue'><b>C:\PyZDDE</b></font> looks similar to the following picture (please note that few more files might have been added since this note was created):
 
-  ![folder structure](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B2%5D.png) 
+  ![folder structure](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image02.png) 
      
 
 
-### <font color="#8BB82D">Using PyZDDE</font>
+### Using PyZDDE
 
 In order to use PyZDDE in your code, you need to import the pyzdde module. This requires that the Python interpreter is able to find PyZDDE in its search path. Normally when python packages are installed, they are added to the site-packages directory inside the main python directory (for example, in <font color='blue'>C:\Python27\Lib\site-packages\ </font>).
 
@@ -48,17 +48,17 @@ Since the current version of PyZDDE toolbox is not "distributable" (something fo
 
 * [<font color='red'>Option 2</font>]: If you are using an IDE such as [Spyder IDE](https://code.google.com/p/spyderlib/), [PyScripter IDE](https://code.google.com/p/pyscripter/), etc., you should be able to add the path-to-the-PyZDDE directory to the Python Path. For example, in PyScripter, select <font color='blue'>Tools -> Python Path ...</font> Then add the path (which is C:\PyZDDE, if you downloaded and unzipped PyZDDE here) to the list of file paths as shown in the following two figures.
 
-  ![Python Path in PyScripter1](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B3%5D.png)
+  ![Python Path in PyScripter1](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image03.png)
           
   Add the path to the list of paths in PyScripter. 
 
-       ![Python Path in PyScripter2](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B4%5D.png)
+       ![Python Path in PyScripter2](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image04.png)
           
   Similarly, in Spyder, you can do the same by selecting <font color="blue">Tools -> PYTHONPATH manager</font>. Then add the path as shown in the following two figures.
 
-    ![Python Path in Spyder1](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B5%5D.png)
+    ![Python Path in Spyder1](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image05.png)
 
-  ![Python Path in Spyder2](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B6%5D.png)
+  ![Python Path in Spyder2](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image06.png)
 
 
 * [<font color='red'>Option 3</font>]: If for any reason, you are unable to add the PyZDDE path to the Python search-path in you editor, use the following boilerplate code (shown below within the starred lines) to add the PyZDDE path at the beginning of each of your code files. You need to add this bit of code to each file as the PyZDDE path is not added permanently to the Python search-path. 
@@ -84,16 +84,16 @@ try:
     status = link0.zDDEInit()
 ```
    
-Although the above processes seem a little kludgey, I think they are nice options as they don't modify any current python system settings.
+Although the above processes seem a little kludgy, I think they are nice options as they don't modify any current python system settings.
 
 Note that this process of manually adding the PyZDDE path is temporary. Once the first "distribution" version is ready, the path need not be added explicitly.   
 
-### <font color="#8BB82D">Other settings</font>
+### Other settings
 
 1. In order to push lenses from the ZEMAX server into the LDE, please enable the option "Allow Extensions to Push Lenses", under File->Preferences->Editors tab.
 2. Please set the text file encoding to "ANSI" under File->Preferences->Miscellaneous tab. In future versions Unicode will be supported.
 
-### <font color="#8BB82D">Brief description about the communication process</font>
+### Brief description about the communication process
 Zemax maintains a separate copy of a lens in the DDE server and all processing/modifications using any external application (including Python/PyZDDE) is done to the lens residing in the DDE server. The lens (if any) in the LDE is not modified by the DDE calls. One can of course move the lens in the DDE server to the LDE (using `zPushLens`) or move the lens in the LDE to the DDE server (using `zGetRefresh`).
 
 The basic sequence of steps for accessing ZEMAX (the DDE server) from Python (the DDE client) are as follows:
@@ -110,7 +110,7 @@ The basic sequence of steps for accessing ZEMAX (the DDE server) from Python (th
 
 The figure below illustrates the above process.
 
-![schematic of DDE communication](https://raw2.github.com/indranilsinharoy/PyZDDE/working/Doc/Images/ZemaxDDEServerLDE.png)
+![schematic of DDE communication](https://raw2.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/DDEComm.png)
  
 #### <font color="#1E90FF">Example</font>
 
@@ -125,7 +125,7 @@ Note that it may take about 5 seconds (depending on your system) to generate the
 
 Running the code show generate a plot as shown below:
 
-  ![spiral spot](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image%20%5B72%5D.png)
+  ![spiral spot](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image07.png)
 
 
      
