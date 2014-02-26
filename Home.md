@@ -118,7 +118,7 @@ The figure below illustrates the above process.
 
 Once the PyZDDE path has been added to the Python search-path, please <b>start Zemax</b>.
 
-We will quickly run an example present in the PyZDDE/Examples directory called the `plotSpiralSpot.py`. It is a similar to the example that one sees when using [MZDDE](http://kb-en.radiantzemax.com/Knowledgebase/How-to-Talk-to-Zemax-from-MATLAB) (the Matlab Zemax Dynamic Data Exchange Toolbox written by Derek Griffith) for the first time. 
+We will quickly run an example present in the PyZDDE/Examples/Scripts directory called the `plotSpiralSpot.py`. It is a similar to the example that one sees when using [MZDDE](http://kb-en.radiantzemax.com/Knowledgebase/How-to-Talk-to-Zemax-from-MATLAB) (the Matlab Zemax Dynamic Data Exchange Toolbox written by Derek Griffith) for the first time. 
 
 The example demonstrate the `zSpiralSpot()` convenience function in PyZDDE. The `zSpiralSpot()` produces a series of x,y values of rays traced in a spiral over the entrance pupil to any other surface specified (the image surface in this example).
 
