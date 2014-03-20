@@ -92,8 +92,9 @@ Note that this process of manually adding the PyZDDE path is temporary. Once the
 
 ### Other settings
 
-1. In order to push lenses from the ZEMAX server into the LDE, please enable the option "Allow Extensions to Push Lenses", under File->Preferences->Editors tab.
-2. Please set the text file encoding to "ANSI" under File->Preferences->Miscellaneous tab. In future versions Unicode will be supported.
+1. PUSH LENS PERMISSION: All operations through the DDE affect the lens in the DDE server. In order to copy the lens the lens from the DDE server to the main application/LDE, you need to "push" the lens from the server to the LDE. TO do so, please enable the option "Allow Extensions to Push Lenses", under File->Preferences->Editors tab.
+2. ANSI TEXT ENCODING: Please set the text file encoding to "ANSI" under File->Preferences->Miscellaneous tab. In future versions Unicode will be supported.
+3. PURE NSC MODE: If want to work on an optical design in pure NSC mode, please start ZEMAX in pure NSC mode before initiating the communication with PyZDDE. There is no way to switch the ZEMAX mode using external interfaces.
 
 ### Brief description about the communication process
 Zemax maintains a separate copy of a lens in the DDE server and all processing/modifications using any external application (including Python/PyZDDE) is done to the lens residing in the DDE server. The lens (if any) in the LDE is not modified by the DDE calls. One can of course move the lens in the DDE server to the LDE (using `zPushLens`) or move the lens in the LDE to the DDE server (using `zGetRefresh`).
