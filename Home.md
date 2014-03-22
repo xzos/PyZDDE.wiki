@@ -6,6 +6,8 @@ Welcome to the Wiki page of PyZDDE.
 * [Using PyZDDE interactively](https://github.com/indranilsinharoy/PyZDDE/wiki/Using-PyZDDE-interactively)
 * [Using PyZDDE with IPython notebook] (https://github.com/indranilsinharoy/PyZDDE/wiki/IPython-notebook)
 * [Why Python, and what if I have never coded in Python?](https://github.com/indranilsinharoy/PyZDDE/wiki/Why-Python,-and-what-if-I-have-never-coded-in-Python%3F)
+* [List of helper functions in PyZDDE](https://github.com/indranilsinharoy/PyZDDE/wiki/List-of-helper-functions-in-PyZDDE)
+* [Ways of using ipzCaptureWindow functions for embedding graphic analysis window from Zemax into IPython notebook](http://nbviewer.ipython.org/github/indranilsinharoy/PyZDDE/blob/master/Examples/IPNotebooks/WaysOfUsing_ipzCaptureWindow_functions.ipynb?create=1)
 * [News and updates](https://github.com/indranilsinharoy/PyZDDE/wiki/News-and-updates)
 
 ***
