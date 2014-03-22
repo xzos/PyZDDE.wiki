@@ -8,5 +8,5 @@ Here are some example IPython notebooks using PyZDDE to communicate with Zemax. 
 
 2. [Using PyZDDE with IPython notebook](http://nbviewer.ipython.org/github/indranilsinharoy/PyZDDE/blob/master/Examples/IPNotebooks/NotebookDemonstrationForZemaxKB.ipynb?create=1)
 
-3. [Ways of using ipzCaptureWindow functions]
+3. [Ways of using ipzCaptureWindow functions for embedding graphic analysis window from Zemax into IPython notebook](http://nbviewer.ipython.org/github/indranilsinharoy/PyZDDE/blob/master/Examples/IPNotebooks/WaysOfUsing_ipzCaptureWindow_functions.ipynb?create=1)
  
