@@ -6,5 +6,7 @@ Here are some example IPython notebooks using PyZDDE to communicate with Zemax. 
 
 1. [Basic PyZDDE usage test with IPython notebook] (http://nbviewer.ipython.org/github/indranilsinharoy/PyZDDE/blob/master/Examples/IPNotebooks/pyZDDE_Usage_Test_In_Notebook.ipynb?create=1)
 
-2. [Using PyZDDE with IPython notebook](http://nbviewer.ipython.org/gist/indranilsinharoy/8610921)
+2. [Using PyZDDE with IPython notebook](http://nbviewer.ipython.org/github/indranilsinharoy/PyZDDE/blob/master/Examples/IPNotebooks/NotebookDemonstrationForZemaxKB.ipynb?create=1)
+
+3. [Ways of using ipzCaptureWindow functions]
  
