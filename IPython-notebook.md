@@ -4,7 +4,7 @@ The [IPython notebook] (http://ipython.org/ipython-doc/dev/interactive/htmlnoteb
 
 Here are some example IPython notebooks using PyZDDE to communicate with Zemax. (More will be added over time)
 
-1. [Basic PyZDDE usage test with IPython notebook] (http://nbviewer.ipython.org/5844052)
+1. [Basic PyZDDE usage test with IPython notebook] (http://nbviewer.ipython.org/github/indranilsinharoy/PyZDDE/blob/master/Examples/IPNotebooks/pyZDDE_Usage_Test_In_Notebook.ipynb?create=1)
 
 2. [Using PyZDDE with IPython notebook](http://nbviewer.ipython.org/gist/indranilsinharoy/8610921)
  
