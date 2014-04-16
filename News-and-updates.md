@@ -1,5 +1,10 @@
 ***
 
+### Apr 16, 2014: Updated to version 0.7.3
+* Bug fix in functions zGetSystemProperty and zGetPolTraceDirect.
+
+***
+
 ### Mar 21, 2014: Updated to version 0.7.2
 * Added ability to set timeout value both globally to all functions for communicating with ZEMAX and individually for some functions which may require higher value of timeout.
 * Moved dde request handling from PyWin32 to `dde_backup` module in pyzdde (this is now the default behavior) as PyWin32 dde requests didn't allow to change dde timeout value.  
