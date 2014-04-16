@@ -3,7 +3,7 @@ For bugs and some other ticketed issues please see the [issues page](https://git
 
 ***
 
-# Most pressing issue
+# Most pressing issues
 
 ## Array ray tracing
 
@@ -13,3 +13,10 @@ The branch I am working on currently on this issue is called arrayTrace [https:/
 
 
 ## Supporting both Python 2 and Python 3
+
+
+***
+
+# Other issues
+
+
