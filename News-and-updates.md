@@ -1,7 +1,7 @@
 ***
 
 ### Apr 16, 2014: Updated to version 0.7.3
-* Bug fix in functions zGetSystemProperty and zGetPolTraceDirect.
+* Bug fix in functions `zGetSystemProperty` and `zGetPolTraceDirect`.
 
 ***
 
