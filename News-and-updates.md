@@ -1,5 +1,11 @@
 ***
 
+### Apr 19, 2014: Updated to version 0.7.4
+* Added support for Python 3.3 and above along with Python 2.7
+* Removed using PyWin32 for DDEML communication. PyZDDE will only use ddeclient. 
+
+***
+
 ### Apr 16, 2014: Updated to version 0.7.3
 * Bug fix in functions `zGetSystemProperty` and `zGetPolTraceDirect`.
 
