@@ -1,0 +1,6 @@
+The PyZDDE project was started by Indranil Sinharoy.
+
+As of this writing the following people have contributed to the PyZDDE project
+
+* **Indranil Sinharoy** [Github](https://github.com/indranilsinharoy/)
+* **Uwe Lippmann** [Github](https://github.com/ulip)
