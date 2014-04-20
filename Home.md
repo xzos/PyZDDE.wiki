@@ -9,7 +9,6 @@ Welcome to the Wiki page of PyZDDE.
 * [List of helper functions in PyZDDE](https://github.com/indranilsinharoy/PyZDDE/wiki/List-of-helper-functions-in-PyZDDE)
 * [Ways of using ipzCaptureWindow functions for embedding graphic analysis window from Zemax into IPython notebook](http://nbviewer.ipython.org/github/indranilsinharoy/PyZDDE/blob/master/Examples/IPNotebooks/WaysOfUsing_ipzCaptureWindow_functions.ipynb?create=1)
 * [News and updates](https://github.com/indranilsinharoy/PyZDDE/wiki/News-and-updates)
-* [Issues and how you can help](https://github.com/indranilsinharoy/PyZDDE/wiki/Issues-and-how-you-can-help)
 * [Contributors](https://github.com/indranilsinharoy/PyZDDE/wiki/Contributors)
 * [Projects using PyZDDE](https://github.com/indranilsinharoy/PyZDDE/wiki/Projects-using-PyZDDE)
 
