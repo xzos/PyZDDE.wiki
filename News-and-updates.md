@@ -2,7 +2,7 @@
 
 ### May 05, 2014: Updated to version 0.7.5
 * Added support for using Unicode text encoding in Zemax (using two module level functions `setTextEncoding` and `getTextEncoding`)
-* Fixed issue #25 to support extended ASCII characters.
+* Fixed issue #24 [link](https://github.com/indranilsinharoy/PyZDDE/issues/24) to support extended ASCII characters.
 * API change of the function `zPushLens`: The argument "updateFlag" was changed to just "update". Less tying is good for interactive programming. 
 
 ***
