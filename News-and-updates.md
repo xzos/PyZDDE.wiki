@@ -1,5 +1,16 @@
 ***
 
+### May 11, 2014: Updated to version 0.7.6
+* Added helper functions to easily and quickly create and close DDE communication link objects. Interface functions added include pyz.createLink(), pyz.closeLink() and link.close(). 
+So now, instead of calling `ln = pyz.PyZDDE()` and then `ln.zDDEInit()`, the user can just call `pyz.createLink()` which will instantiate a PyZDDE object, initialize it and return the object. For closing communication the user can either call `ln.close()` (which is a method bound to the particular DDE link instance) or call `pyz.closeLink(link=None)`. This method allows the user to close a particular link (if there are 2 simultaneous links) or close all live links. It is recommended to use these methods for creating and closing links as they are easy and quick to use and manages all the creation and cleaning of link objects for you.
+Note that existing programs will not break because internally these helper functions use the existing API for creating and closing DDE links.
+* Renamed `ipzCaptureWindow2()` to `ipzCaptureWindow()` because `ipzCaptureWindow2()` is a better function and was used most often. Again, as above, existing code using `ipzCaptureWindow2()` will not break because the function remains defined and just re-directs calls to `ipzCaptureWindow()`. Renamed the low quality image capture function (originally named as `ipzCaptureWindow()`) to `ipzCaptureWindowLQ()`.
+* Code re-factoring in several places to make the logic better and more Pythonic.
+* Several `zGetxxx` functions were modified to return namedtuples instead of tuples for better human understanding. (Not all functions are converted; this will be an ongoing process for some time)
+* Bug fix. A bug was introduced in the previous version (v0.7.5) in function `spiralSpot()` when the list comprehensions were converted to generator expressions for better memory efficiency. The generated values of 'theta' were getting consumed at twice the rate of consumption of 'r' since both 'r' and 'pXY' were requesting for 'theta' from the same source. It has been fixed. 
+
+***
+
 ### May 05, 2014: Updated to version 0.7.5
 * Added support for using Unicode text encoding in Zemax (using two module level functions `setTextEncoding` and `getTextEncoding`)
 * Fixed issue #24 [link](https://github.com/indranilsinharoy/PyZDDE/issues/24) to support extended ASCII characters.
