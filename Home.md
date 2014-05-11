@@ -109,7 +109,7 @@ The basic sequence of steps for accessing ZEMAX (the DDE server) from Python (th
 
 4. Now, if you want to work with a lens in the LDE, use `link.zGetRefresh` to copy the lens from the LDE to the DDE server. Else, load a ZEMAX lens file directly into the DDE server using the function `link.zLoadFile`. You can of course build an optical system from scratch entirely through PyZDDE.
 
-5. Once all calculations (depending on the application) have completed, use `zDDEClose` to terminate the DDE communication.
+5. Once all calculations (depending on the application) have completed, use `link.close()` to terminate the DDE communication.
 
 The figure below illustrates the above process.
 
