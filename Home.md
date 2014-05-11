@@ -80,15 +80,10 @@ if PyZDDEPath not in sys.path:
 #************************************************************
    
 import pyzdde.zdde as pyz
-import pyzdde.zcodes.zemaxoperands as zo # (if required)
-import pyzdde.zcodes.zemaxbuttons  as zb # (if required)
-
 #Create a PyZDDE object
-link0 = pyz.PyZDDE()
+link = pyz.createLink()
 
-try:
-    #Initiate the DDE link
-    status = link0.zDDEInit()
+
 ```
    
 Although the above processes seem a little kludgy, I think they are nice options as they don't modify any current python system settings.
@@ -108,11 +103,11 @@ The basic sequence of steps for accessing ZEMAX (the DDE server) from Python (th
 
 1. Start the ZEMAX application.
 
-2. Import the `zdde` module (`import pyzdde.zdde as pyz`) and create a PyZDDE object (`link = pyz.PyZDDE()`) in a Python script, IPython QtConsole (interactive environment) or IPython notebook.
+2. Import the `zdde` module (`import pyzdde.zdde as pyz`)
 
-3. Initiate the DDE link from Python using the `zDDEInit()` method of the PyZDDE object.
+3. Create a DDE communication link object (`link = pyz.createLink()`) in a Python script, IPython QtConsole (interactive environment) or IPython notebook.
 
-4. Now, if you want to work with a lens in the LDE, use `zGetRefresh` to copy the lens from the LDE to the DDE server. Else, load a ZEMAX lens file directly into the DDE server using the function `zLoadFile`. You can of course build an optical system from scratch entirely through PyZDDE.
+4. Now, if you want to work with a lens in the LDE, use `link.zGetRefresh` to copy the lens from the LDE to the DDE server. Else, load a ZEMAX lens file directly into the DDE server using the function `link.zLoadFile`. You can of course build an optical system from scratch entirely through PyZDDE.
 
 5. Once all calculations (depending on the application) have completed, use `zDDEClose` to terminate the DDE communication.
 
@@ -128,7 +123,7 @@ We will quickly run an example present in the PyZDDE/Examples/Scripts directory 
 
 The example demonstrate the `zSpiralSpot()` convenience function in PyZDDE. The `zSpiralSpot()` produces a series of x,y values of rays traced in a spiral over the entrance pupil to any other surface specified (the image surface in this example).
 
-Note that it may take about 5 seconds (depending on your system) to generate the plot shown below, in which 18000 rays (6000 for each wavelength) are plotted, one ray per DDE call. You may consider plotting fewer rays for the first try (change "rays = 6000" in the code to something fewer.)
+Note that it may take about 15 seconds (depending on your system) to generate the plot shown below, in which 18000 rays (6000 for each wavelength) are plotted, one ray per DDE call. You may consider plotting fewer rays for the first try (change "rays = 6000" in the code to something fewer.)
 
 
 Running the code show generate a plot as shown below:
