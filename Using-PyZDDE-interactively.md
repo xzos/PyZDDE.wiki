@@ -3,6 +3,8 @@
 
 The following are few screenshots that demonstrates how one may use PyZDDE to interact with ZEMAX from an IPython QtConsole interactive console. 
 
+Note that the process of creating and closing DDE link objects has been simplified. Instead of calling `link = pyz.PyZDDE()` and then `link.zDDEInit()` (as shown in the example below), you can just call `link = pyz.createLink()` and start using the functions related to the data items. For closing you can either use `link.close()` or `pyz.closeLink()`. 
+
 
 ![InteractiveDemoImg01](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/InteractiveDemoImg01.png)
 ![InteractiveDemoImg02](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/InteractiveDemoImg02.png)
