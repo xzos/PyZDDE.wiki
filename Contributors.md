@@ -6,4 +6,4 @@ As of this writing the following people have contributed to the PyZDDE project
 * **Uwe Lippmann** [Github](https://github.com/ulip)
 * **Ilia Lutsker** 
 * **Julian Stuermer**
-* **Catherine H**[Github](https://github.com/CatherineH)
+* **Catherine H** [Github](https://github.com/CatherineH)
