@@ -1,14 +1,13 @@
 ***
 
 ### June 21, 2014: Updated to version 0.7.7
-* Added 3 functions for Physical Optics Propagation (POP) analysis. Big thanks to @CatherineH [[github](https://github.com/CatherineH)]  
-* Although there is no API change, there is a slight chance for code using earlier versions of PyZDDE may break. This is because of code clean-up that has happened. Specifically, the parameter names of the following 
-functions were shortened:
-    * `zGetMetaFile(..., settingsFileName, ...)` to `zGetMetaFile(..., settingsFile, ...)`
-    * `zGetTextFile(..., settingsFileName, ....)` to `zGetTextFile(..., settingsFile, ....)`
-    * `zCalcuateHiatus(..., txtFileName2Use, ...)` to `zCalcuateHiatus(..., txtFile, ...)`
-    * `zGetSeidelAberration(..., txtFileName2Use, ...)` to `zGetSeidelAberration(..., txtFile, ...)`
-    * `ipzCaptureWindow(..., settingsFileName, ...)` to `ipzCaptureWindow(..., settingsFile, ...)`
+* Added 3 functions for Physical Optics Propagation (POP) analysis. Big thanks to @CatherineH [[github](https://github.com/CatherineH)]. The functions added are `zGetPOP()`, `zSetPOPSettings()`, and `zModifyPOPSettings()`.  
+* Although there were no API changes, there is a slight chance that code using earlier versions of PyZDDE may break. This is because of the code clean-up that has happened. Specifically, the parameter names of the following functions were shortened:
+    * `zGetMetaFile()` :: `settingsFileName` to `settingsFile`
+    * `zGetTextFile()` :: `settingsFileName` to `settingsFile`
+    * `zCalcuateHiatus()` :: `txtFileName2Use` to `txtFile`
+    * `zGetSeidelAberration()` :: `txtFileName2Use` to `txtFile`
+    * `ipzCaptureWindow()` :: `settingsFileName` to `settingsFile`
 
 ***
 
