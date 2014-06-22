@@ -1,5 +1,17 @@
 ***
 
+### June 21, 2014: Updated to version 0.7.7
+* Added 3 functions for Physical Optics Propagation (POP) analysis. Big thanks to @CatherineH [[github](https://github.com/CatherineH)]  
+* Although there is no API change, there is a slight chance for code using earlier versions of PyZDDE may break. This is because of code clean-up that has happened. Specifically, the parameter names of the following 
+functions were shortened:
+    * `zGetMetaFile(..., settingsFileName, ...)` to `zGetMetaFile(..., settingsFile, ...)`
+    * `zGetTextFile(..., settingsFileName, ....)` to `zGetTextFile(..., settingsFile, ....)`
+    * `zCalcuateHiatus(..., txtFileName2Use, ...)` to `zCalcuateHiatus(..., txtFile, ...)`
+    * `zGetSeidelAberration(..., txtFileName2Use, ...)` to `zGetSeidelAberration(..., txtFile, ...)`
+    * `ipzCaptureWindow(..., settingsFileName, ...)` to `ipzCaptureWindow(..., settingsFile, ...)`
+
+***
+
 ### May 11, 2014: Updated to version 0.7.6
 * Added helper functions to easily and quickly create and close DDE communication link objects. Interface functions added include pyz.createLink(), pyz.closeLink() and link.close(). 
 So now, instead of calling `ln = pyz.PyZDDE()` and then `ln.zDDEInit()`, the user can just call `pyz.createLink()` which will instantiate a PyZDDE object, initialize it and return the object. For closing communication the user can either call `ln.close()` (which is a method bound to the particular DDE link instance) or call `pyz.closeLink(link=None)`. This method allows the user to close a particular link (if there are 2 simultaneous links) or close all live links. It is recommended to use these methods for creating and closing links as they are easy and quick to use and manages all the creation and cleaning of link objects for you.
