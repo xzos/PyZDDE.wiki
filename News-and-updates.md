@@ -1,5 +1,51 @@
 ***
 
+### July 13, 2014: Updated to version 0.8.0
+
+The following functions (27) were added in this release:
+
+##### Analysis functions:
+* ``zGetPSFCrossSec()``,
+* ``zModifyFFTPSFSettings()``,
+* ``zSetFFTPSFCrossSecSettings()``,
+* ``zSetHuygensPSFCrossSecSettings()``,
+* ``zModifyHuygensPSFCrossSecSettings()``,
+* ``zGetPSF()``, 
+* ``zSetFFTPSFSettings()``,
+* ``zModifyFFTPSFSettings()``,
+* ``zSetHuygensPSFSettings()``,
+* ``zModifyHuygensPSFSettings()``,
+* ``zGetMTF()``,
+* ``zSetFFTMTFSettings()``,
+* ``zModifyFFTMTFSettings()``,
+* ``zSetHuygensMTFSettings()``,
+* ``zModifyHuygensMTFSettings()``,
+* ``zGetImageSimulation()``,
+* ``zSetImageSimulationSettings()``,
+* ``zModifyImageSimulationSettings()``,
+
+##### Other functions:
+* ``readBeamFile()`` [thanks to @CatherineH ([github](https://github.com/CatherineH))],
+* ``writeBeamFile()`` [(thanks to @CatherineH [github](https://github.com/CatherineH))],
+* ``zGetNumField()``, 
+* ``zGetNumSurf()``, 
+* ``zGetNumWave()``, 
+* ``zGetImageSpaceNA()``, 
+* ``zGetIndexPrimWave()``, 
+
+These functions (more shall be added in future) are utility functions to quickly create simple optical systems
+* ``zMakeIdealThinLens()`` (in ``pyzdde.systems module``),
+* ``zMakeIdealCollimator()`` (in ``pyzdde.systems module``),
+
+##### Function name changes:
+``zCalculateHiatus()`` to ``zGetHiatus()``
+
+##### Other changes
+* long parameter names for some functions were shortened for better interactivity.
+* several internal helper functions (in addition to the above) were added to support the above functions.   
+
+***
+
 ### June 21, 2014: Updated to version 0.7.7
 * Added 3 functions for Physical Optics Propagation (POP) analysis. Big thanks to @CatherineH [[github](https://github.com/CatherineH)]. The functions added are `zGetPOP()`, `zSetPOPSettings()`, and `zModifyPOPSettings()`.  
 * Although there were no API changes, there is a slight chance that code using earlier versions of PyZDDE may break. This is because of the code clean-up that has happened. Specifically, the parameter names of the following functions were shortened:
