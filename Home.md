@@ -16,11 +16,11 @@ Welcome to the Wiki page of PyZDDE.
 ***
 
 ## Getting started
-[**Disclaimer:** _The amount of text which you see in this page is not proportional to the amount of work required for getting started. The instructions here are as detailed as possible; the actual time of getting started is just a small fraction of the amount of text you see here_.]
+[**Please note** _The amount of text in this page is not proportional to the amount of work required for getting started. The instructions here are as detailed as possible; the actual time of getting started is just a small fraction of the amount of text you see here_.]
 
 ### Downloading the PyZDDE Code
 
-Please note that currently the PyZDDE toolbox is NOT in the form of a conventional Python package. In order to use it, please download the toolbox to a local directory. See the following set of instructions on how to quickly start using PyZDDE.
+Currently, the PyZDDE toolbox is NOT in the form of a conventional Python package. In order to use it, please download the toolbox to a local directory. See the following set of instructions on how to quickly start using PyZDDE.
 
 1. Link to PyZDDE repository @ GitHub https://github.com/indranilsinharoy/PyZDDE
 
@@ -46,12 +46,10 @@ Please note that currently the PyZDDE toolbox is NOT in the form of a convention
 
 ### Using PyZDDE
 
-In order to use PyZDDE in your code, you need to import the pyzdde module. This requires that the Python interpreter is able to find PyZDDE in its search path. Normally when python packages are installed, they are added to the site-packages directory inside the main python directory (for example, in <font color='blue'>C:\Python27\Lib\site-packages\ </font>).
-
-Since the current version of PyZDDE toolbox is not "distributable" (something for the future), you need to tell the Python interpreter about where to find PyZDDE before the interpreter can import it. This can be done in several different ways. I am described three here; please use the one suitable for your configuration (I use option 1 along with WinPython 2.7.x, 64-bit): 
+In order to use PyZDDE in with your scripts, you need to import the ``zdde`` module. This requires that the Python interpreter is able to find PyZDDE (the folder ``PyZDDE``) in its search path. Normally when python packages are installed, they are added to the site-packages directory inside the main python directory (for example, in <font color='blue'>C:\Python27\Lib\site-packages\ </font>). Since the current version of PyZDDE toolbox is not "distributable" (something for the future), you need to tell the Python interpreter about its whereabouts. This can be done in several different ways. I have described three here; please use the one suitable for you (I have used option 1 along with EPD distribution, Anaconda, and WinPython 2.7.x, 64-bit): 
 
 
-* [<font color='red'>Option 1</font>]: If you are using the Scientific Python distribution EPD/Canopy or WinPython, then create a Windows environment variable (under the "USER VARIABLES"!!) called 'PYTHONPATH' and set its value to the directory where the PyZDDE folder resides (for example, C:\PyZDDE;). Note that you can add more than one values to this variable separated by semi-colon. If you have any doubts please see this [stackoverflow](http://stackoverflow.com/questions/3701646/how-to-add-to-the-pythonpath-in-windows-7/4855685#4855685) answer. To verify whether or not the Python interpreter is able to see this path or not, open the IPythonQtConsole (or another Python shell), import the systems module (`import sys`) and list the path (`sys.path`).   
+* [<font color='red'>Option 1</font>]: If you are using any of the Scientific Python distribution EPD/Canopy, Anaconda or WinPython, then create a Windows environment variable (under the "USER VARIABLES"!!) called 'PYTHONPATH' and set its value to the directory where the PyZDDE folder resides (for example, C:\PyZDDE;). Note that you can add more than one value to this variable separated by semi-colons. If you have any doubt please see this [stackoverflow](http://stackoverflow.com/questions/3701646/how-to-add-to-the-pythonpath-in-windows-7/4855685#4855685) answer. To verify whether or not the Python interpreter is able to see this path, open IPython QtConsole (or any other Python shell), import the systems module (``import sys``) and list the path (``sys.path``).   
 
 * [<font color='red'>Option 2</font>]: If you are using an IDE such as [Spyder IDE](https://code.google.com/p/spyderlib/), [PyScripter IDE](https://code.google.com/p/pyscripter/), etc., you should be able to add the path-to-the-PyZDDE directory to the Python Path. For example, in PyScripter, select <font color='blue'>Tools -> Python Path ...</font> Then add the path (which is C:\PyZDDE, if you downloaded and unzipped PyZDDE here) to the list of file paths as shown in the following two figures.
 
@@ -68,7 +66,7 @@ Since the current version of PyZDDE toolbox is not "distributable" (something fo
   ![Python Path in Spyder2](https://raw.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image06.png)
 
 
-* [<font color='red'>Option 3</font>]: If for any reason, you are unable to add the PyZDDE path to the Python search-path in you editor, use the following boilerplate code (shown below within the starred lines) to add the PyZDDE path at the beginning of each of your code files. You need to add this bit of code to each file as the PyZDDE path is not added permanently to the Python search-path. 
+* [<font color='red'>Option 3</font>]: If for any reason, you are unable to add the PyZDDE path to the Python search-path in you editor, use the following boilerplate code (shown below within the starred lines) to add the PyZDDE path at the beginning of each of your script files. You need to add this bit of code to each file as the PyZDDE path is not added permanently to the Python search-path. 
 
 ```python
 #**************** Add PyZDDE to Python search path **********
@@ -86,13 +84,11 @@ link = pyz.createLink()
 
 ```
    
-Although the above processes seem a little kludgy, I think they are nice options as they don't modify any current python system settings.
-
 Note that this process of manually adding the PyZDDE path is temporary. Once the first "distribution" version is ready, the path need not be added explicitly.   
 
 ### Other settings
 
-1. PUSH LENS PERMISSION: All operations through the DDE affect the lens in the DDE server. In order to copy the lens the lens from the DDE server to the main application/LDE, you need to "push" the lens from the server to the LDE. TO do so, please enable the option "Allow Extensions to Push Lenses", under File->Preferences->Editors tab.
+1. PUSH LENS PERMISSION: All operations through the DDE affect the lens in the DDE server. In order to copy the lens from the DDE server to the Zemax application window/LDE, you need to "push" the lens from the server to the LDE. TO do so, please enable the option "Allow Extensions to Push Lenses", under File->Preferences->Editors tab.
 2. ANSI/UNICODE TEXT ENCODING: PyZDDE supports both ANSI and UNICODE text from Zemax. Please set the appropriate text encoding in PyZDDE to by calling module function `pyz.setTextEncoding(text_encoding)` (assuming that PyZDDE was imported as `import pyzdde.zdde as pyz`). By default, ANSI text encoding is set in PyZDDE. You can check the current text encoding by calling `pyz.getTextEncoding()` function. Please note that you need to do this only when you change the text setting in Zemax and not for every session.
 3. PURE NSC MODE: If want to work on an optical design in pure NSC mode, please start ZEMAX in pure NSC mode before initiating the communication with PyZDDE. There is no way to switch the ZEMAX mode using external interfaces.
 
