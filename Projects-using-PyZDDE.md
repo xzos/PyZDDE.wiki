@@ -2,3 +2,5 @@ Here is a list of projects (known to me) that are using PyZDDE. There are at lea
 
 [pyEchelleOrders](https://github.com/tmccrack/pyEchelleOrders) - A GUI based program to simplify writing wavelengths in orders of a spectrograph.
 
+[kpy](https://github.com/nickkonidaris/kpy) - Nick Konidaris' Python Distribution for Astrophysics.
+
