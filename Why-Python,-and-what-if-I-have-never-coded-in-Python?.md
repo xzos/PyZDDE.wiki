@@ -21,3 +21,5 @@ The scientific Python ecosystem is vibrant and growing. You can get a quick over
 
 [Ipython in-depth: high-productivity interactive and parallel python](http://www.youtube.com/watch?v=2G5YTlheCbw&list=PL9641A39937BFB1BD&index=38&feature=plpp_video) (Video recording at Pycon US 2012 by Fernando Perez, Brian Granger and Min Ragan-Kelley). If you are new to IPython and the IPython notebook, you can quickly get a sense of what it is all about and its powerful features.
  
+
+[Enthought Training on Demand](https://training.enthought.com/courses) - Training video lectures and exercises from Enthought targeted towards scientific computing. They have wonderfully divided the videos into separate sections such as Python Essentials, Numpy, SciPy, Advanced Python, Interfacing with other languages. Further, each section has been divided into topics with short videos for quick access to specific topics. The material is free for academics. Others may have to buy partial/full sections. Personally, I really think that the quality of the lectures is excellent, and I like the videos as they are very focused and gives just the necessary information very quickly. 
