@@ -117,7 +117,44 @@ Once the PyZDDE path has been added to the Python search-path, please <b>start Z
 
 We will quickly run an example present in the PyZDDE/Examples/Scripts directory called the `plotSpiralSpot.py`. It is a similar to the example that one sees when using [MZDDE](http://kb-en.radiantzemax.com/Knowledgebase/How-to-Talk-to-Zemax-from-MATLAB) (the Matlab Zemax Dynamic Data Exchange Toolbox written by Derek Griffith) for the first time. 
 
-The example demonstrate the `zSpiralSpot()` convenience function in PyZDDE. The `zSpiralSpot()` produces a series of x,y values of rays traced in a spiral over the entrance pupil to any other surface specified (the image surface in this example).
+The example, for which the code is shown below, demonstrate the `zSpiralSpot()` convenience function in PyZDDE. The `zSpiralSpot()` produces a series of x, y values of rays traced in a spiral over the entrance pupil to any other surface specified (the image surface in this example).
+
+```python
+import sys
+import os
+import matplotlib.pyplot as plt
+import pyzdde.zdde as pyz
+
+# file path
+zDir = "Documents\\ZEMAX\\Samples\\Sequential\\Objectives" 
+zmxfile = 'Cooke 40 degree field.zmx'
+filename = os.path.join(os.path.expanduser('~'), zDir, zmxfile)
+
+ln = pyz.createLink()
+ln.zLoadFile(filename)
+
+hx, hy = 0.0, 0.4
+spirals, rays = 10, 600  # 100, 6000
+xb, yb, _, _ = ln.zSpiralSpot(hx, hy, 1, spirals, rays)
+xg, yg, _, _ = ln.zSpiralSpot(hx, hy, 2, spirals, rays)
+xr, yr, _, _ = ln.zSpiralSpot(hx,hy,3,spirals,rays)
+
+fig = plt.figure(facecolor='w')
+ax = fig.add_subplot(111)
+ax.set_aspect('equal')
+ax.scatter(xr, yr, s=5, c='red')
+ax.scatter(xg, yg, s=5, c='lime')
+ax.scatter(xb, yb, s=5, c='blue')
+ax.set_xlabel('x')
+ax.set_ylabel('y')
+fig.suptitle('Spiral Spot')
+ax.grid(color='lightgray', linestyle='-', linewidth=1)
+ax.ticklabel_format(scilimits=(-2,2))
+
+pyz.closeLink()
+plt.show()
+
+```
 
 Note that it may take about 15 seconds (depending on your system) to generate the plot shown below, in which 18000 rays (6000 for each wavelength) are plotted, one ray per DDE call. You may consider plotting fewer rays for the first try (change "rays = 6000" in the code to something fewer.)
 
