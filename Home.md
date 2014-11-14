@@ -57,7 +57,7 @@ In order to use PyZDDE in with your scripts, you need to import the ``zdde`` mod
           
   Add the path to the list of paths in PyScripter. 
 
-  ![Python Path in PyScripter2](https://raw2.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image04.png)
+  ![Python Path in PyScripter2](https://raw.githubusercontent.com/indranilsinharoy/PyZDDE/master/Doc/Images/Image04.png)
           
   Similarly, in Spyder, you can do the same by selecting <font color="blue">Tools -> PYTHONPATH manager</font>. Then add the path as shown in the following two figures.
 
@@ -109,7 +109,7 @@ The basic sequence of steps for accessing ZEMAX (the DDE server) from Python (th
 
 The figure below illustrates the above process.
 
-![schematic of DDE communication](https://raw2.github.com/indranilsinharoy/PyZDDE/master/Doc/Images/DDEComm.png)
+![schematic of DDE communication](https://raw.githubusercontent.com/indranilsinharoy/PyZDDE/master/Doc/Images/DDEComm.png)
  
 #### <font color="#1E90FF">Example</font>
 
