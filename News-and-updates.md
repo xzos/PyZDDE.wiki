@@ -1,3 +1,39 @@
+
+***
+
+###Feb 3, 2015: Updated to version 1.0.0-alpha
+
+#####New features
+This is a major release as PyZDDE is not feature complete with the addition of array tracing functions. 
+
+A separate and standalone array tracing module (``pyzdde.arraytrace``) was added that can be used independently (and simultaneously if required) with the existing ``pyzdde.zdde`` module. This module, which is useful for doing array ray tracing as described in Zemax manual, defines the DDE ray data structure using ctypes, and provides the following two main functions:
+
+1. ``zArrayTrace()`` -- The main function for calling Zemax for array ray tracing
+2. ``getRayDataArray()`` -- Helper function that creates the ctypes ray data structure array, fills up the first element and returns the array
+
+In addition to the above two functions, the following helper functions are provided that supports 5 different modes discussed in the Zemax manual
+
+ 1. ``zGetTraceArray()``
+ 2. ``zGetTraceDirectArray()``
+ 3. ``zGetPolTraceArray()``
+ 4. ``zGetPolTraceDirectArray()``
+ 5. ``zGetNSCTraceArray()``
+ 
+The functions have been tested functionally, so I am quite confident about its reliability. I am sure the performance could be tweaked in future releases. There are two examples in "[Examples/Scripts](https://github.com/indranilsinharoy/PyZDDE/tree/master/Examples/Scripts)" folder that emulate the standard "ArrayDemo.c" and "NSCTraceDemo.c" code examples which are shipped with Zemax. The outputs from the Python code examples exactly match the outputs of the c examples supplied by Zemax. In addition, a script ([parityAndSpeedTestOfArrayTracingFuncs.py](https://github.com/indranilsinharoy/PyZDDE/blob/master/Examples/Misc/parityAndSpeedTestOfArrayTracingFuncs.py)) to compute the running time of the functions and verify the outputs of the helper functions has been added to "Examples/Misc" folder.   
+
+Thanks to Ian Rousseau and Julian Stürmer for their help on the array ray tracing module. Ian sent me a working code for tracing large number of rays sometime back, which gave me some crucial ideas about the current implementation. Julian, who was also successful in implementing array ray tracing using ctypes, communicated several ideas with me about the implementation.
+
+We have also added a new function, ``zGetZernike()`` that returns the Zernike Fringe, Standard, or Annular coefficients for the currently loaded lens file. It provides similar functionality as the ZPL command "GETZERNIKE". 
+
+#####Bugfixes
+
+1. Function ``zGetPolTraceDirect()`` in ``pyzdde.zdde`` fixed -- the parameter z was getting assigned to ``y`` during the creation of DDE command, and the command itself was not accurate as it was missing the commas between the sub-commands.
+
+#####Changes
+
+1. Functions ``zGetNSCSettings()``, ``zGetPolTrace()`` and ``zGetPolTraceDirect()`` updated to returned Python *namedtuple* 
+2. Changed the field names of the *namedtuples* returned by the functions ``zGetTrace()`` and ``zGetTraceDirect()`` from ``errorCode`` to ``error`` and ``vigCode`` to ``vig``. 
+
 ***
 
 ### July 13, 2014: Updated to version 0.8.0
