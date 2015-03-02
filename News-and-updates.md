@@ -27,7 +27,8 @@ We have also added a new function, ``zGetZernike()`` that returns the Zernike Fr
 
 #####Bugfixes
 
-1. Function ``zGetPolTraceDirect()`` in ``pyzdde.zdde`` fixed -- the parameter z was getting assigned to ``y`` during the creation of DDE command, and the command itself was not accurate as it was missing the commas between the sub-commands.
+1. Function ``zGetPolTraceDirect()`` in ``pyzdde.zdde`` fixed -- the parameter ``z`` was getting assigned to ``y`` during the creation of dde command, and the command itself was not accurate as it was missing the commas between the sub-commands. 
+2. There was similar problems (missing commas) with the function ``zGetPolTrace()`` that has been fixed. 
 
 #####Changes
 
