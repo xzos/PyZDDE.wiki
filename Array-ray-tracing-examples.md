@@ -40,12 +40,30 @@ Description: This example demonstrates the function ``zGetNSCTraceArray()`` in t
 [Code in PyZDDE/Examples/Scripts/ directory](https://github.com/indranilsinharoy/PyZDDE/blob/master/Examples/Scripts/arrayTraceNSCdemo.py)
 
 ##### Output
-(The program assumes that an appropriate lens design file is already loaded into the LDE)
 
+The program assumes that an appropriate lens design file is already loaded into the LDE. The following output shows the traced data for the sample lens file "Example 3 Grating Splits up Color.zmx" that is provided by Zemax. 
+
+```
+Listing of NSC Trace data:
+seg# Prnt Levl   In   Hit        X              Y              Z         Intensity  
+   1    0    1    0    2    0.000000E+00    0.000000E+00    5.000000E+00   1.0000
+   2    1    2    2    2    1.819730E-01    0.000000E+00    5.500000E+00   0.3300
+   3    2    3    0    3    5.459189E+00    0.000000E+00    2.000000E+01   0.3300
+   4    1    2    2    2    0.000000E+00    0.000000E+00    5.500000E+00   0.3300
+   5    4    3    0    3    0.000000E+00    0.000000E+00    2.000000E+01   0.3300
+   6    1    2    2    2   -1.819730E-01    0.000000E+00    5.500000E+00   0.3300
+   7    6    3    0    3   -5.459189E+00    0.000000E+00    2.000000E+01   0.3300
+   8    1    2    0    0    6.840000E-01    0.000000E+00    3.120600E+00   0.3300
+   9    1    2    0    0    0.000000E+00    0.000000E+00    3.000000E+00   0.3300
+  10    1    2    0    0   -6.840000E-01    0.000000E+00    3.120600E+00   0.3300
+```
 
 ***
 
-#### Example 3: SpiralSpot plot 
+#### Example 3: SpiralSpot plot using array tracing
+
+Description: Demonstrate array tracing function by plotting spiral spot diagram
+
 
 ##### Code 
 [Code in PyZDDE/Examples/Scripts/ directory](https://github.com/indranilsinharoy/PyZDDE/blob/master/Examples/Scripts/plotSpiralSpotUsingArrayTrace.py)
