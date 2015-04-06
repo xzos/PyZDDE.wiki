@@ -13,3 +13,4 @@ As of this writing the following people have contributed to the PyZDDE project
 * **Florian Hudelist** [Github](https://github.com/olfduh)
 * **ng110** [Github](https://github.com/ng110)
 * **Ville Nummela** [Github](https://github.com/vnummela)
+* **Marc** [Github](https://github.com/magro11)
