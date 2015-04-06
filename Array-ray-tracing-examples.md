@@ -75,4 +75,5 @@ Execution time = 80454.14 ms
 Execution time = 1299.11 ms
 Execution time = 1570.88 ms
 ```
+![Output of plotSpiralSpotUsingArrayTrace.py](https://github.com/indranilsinharoy/PyZDDE/blob/master/Doc/Images/spiralSpotArrayTrace.png)
 
