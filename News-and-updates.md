@@ -1,6 +1,6 @@
 ***
 
-###June 7, 2015: Updated to version 1.0.1
+###June 7, 2015: Updated to version 1.1.0
 
 #####New features 
 1. Added a new module called `zfileutils`. This module shall contain all helper functions related to reading and writing to files used by OpticStudio, such as `readZRDFile()`, `writeZRDFile()`, `readBeamFile()`, `writeBeamFile()`, `gridSagFile()`, etc. See a brief description of the top level modules [here](https://github.com/indranilsinharoy/PyZDDE#modules-in-pyzdde).
