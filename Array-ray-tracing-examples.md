@@ -10,7 +10,7 @@ Please note that if the example is present in the *PyZDDE/Examples* directory, o
 #### Example 1: Basic array tracing example 
 
 ##### Code 
-[Code in PyZDDE/Examples/Scripts/ directory](https://github.com/indranilsinharoy/PyZDDE/blob/master/Examples/Scripts/arrayTraceSimple.py)
+[Source](https://github.com/indranilsinharoy/PyZDDE/blob/master/Examples/Scripts/arrayTraceSimple.py)
 
 Description: A simple example that demonstrates the use the functions ``getRayDataArray()`` and ``zArrayTrace()`` in the module pyzdde.arraytrace -- the former function helps in creating a ray data structure array, and the later function sends the ray data to Zemax (through c) for tracing. This example emulates the "ArrayDemo.c" example provided by Zemax/OpticStudio.
 
@@ -37,7 +37,7 @@ Listing of Array trace data
 Description: This example demonstrates the function ``zGetNSCTraceArray()`` in the module ``pyzdde.arraytrace`` for performing NSC ray tracing. It emulates the "NSCTraceDemo.c" external program that is shipped with Zemax/OpticStudio. 
 
 ##### Code 
-[Code in PyZDDE/Examples/Scripts/ directory](https://github.com/indranilsinharoy/PyZDDE/blob/master/Examples/Scripts/arrayTraceNSCdemo.py)
+[Source](https://github.com/indranilsinharoy/PyZDDE/blob/master/Examples/Scripts/arrayTraceNSCdemo.py)
 
 ##### Output
 
@@ -62,11 +62,11 @@ seg# Prnt Levl   In   Hit        X              Y              Z         Intensi
 
 #### Example 3: SpiralSpot plot using array tracing
 
-Description: Demonstrate array tracing function by plotting spiral spot diagram
+Description: Demonstrate array tracing function by plotting spiral spot diagram. The function also prints out the execution times required to generate the spot diagram for the three different functions -- 1. using `zGetTrace()` that trace one ray per DDE call, 2. using `zArray()Trace()` that is a core function in the `arraytrace` module, and 3. using `zGetTraceArray()` that is a helper function in the `arraytrace` module. 
 
 
 ##### Code 
-[Code in PyZDDE/Examples/Scripts/ directory](https://github.com/indranilsinharoy/PyZDDE/blob/master/Examples/Scripts/plotSpiralSpotUsingArrayTrace.py)
+[Source](https://github.com/indranilsinharoy/PyZDDE/blob/master/Examples/Scripts/plotSpiralSpotUsingArrayTrace.py)
 
 ##### Output
 
@@ -76,4 +76,3 @@ Execution time = 1299.11 ms
 Execution time = 1570.88 ms
 ```
 ![Output of plotSpiralSpotUsingArrayTrace.py](https://github.com/indranilsinharoy/PyZDDE/blob/master/Doc/Images/spiralSpotArrayTrace.png)
-
