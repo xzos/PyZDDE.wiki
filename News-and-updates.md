@@ -1,10 +1,27 @@
+***
+
+###June 7, 2015: Updated to version 1.0.1
+
+#####New features 
+1. Added a new module called `zfileutils`. This module shall contain all helper functions related to reading and writing to files used by OpticStudio, such as `readZRDFile()`, `writeZRDFile()`, `readBeamFile()`, `writeBeamFile()`, `gridSagFile()`, etc. See a brief description of the top level modules [here](https://github.com/indranilsinharoy/PyZDDE#modules-in-pyzdde).
+2. New functions in `zdde` module:
+    * `zTiltDecenterElements()`: function emulates the behavior of `TiltDecenterElements` lens modification feature of Zemax.
+    * `gridSagFile()` and `randomGridSagFile()`: added to `zfileutils` module, these helper functions can help quickly create grid sag surfaces with extensions .DAT or .GRD as described in the manual. 
+
+#####Changes  
+1. Improvements to existing functions: 
+    * `zGetPOP()`: modified such that the function also returns the surface number in the `popinfo` field. Also changed the names of input arguments `start_surf` and `end_surf` to `startSurf` and `endSurf`.   
+    * `zImportExtraData()` : minor improvements to appropriately parse return value from Zemax. 
+2. Several other improvements to code including:
+    * addition of mnemonic codes as PyZDDE class variables to specify parameters for functions such as `setSolve()`, `getSolve()` that can be easily understood during code reading.
+    * minor improvements in unittest module. 
 
 ***
 
 ###Feb 3, 2015: Updated to version 1.0.0-alpha
 
 #####New features
-This is a major release as PyZDDE is not feature complete with the addition of array tracing functions. 
+This is a major release as PyZDDE is now feature complete with the addition of array tracing functions. 
 
 A separate and standalone array tracing module (``pyzdde.arraytrace``) was added that can be used independently (and simultaneously if required) with the existing ``pyzdde.zdde`` module. This module, which is useful for doing array ray tracing as described in Zemax manual, defines the DDE ray data structure using ctypes, and provides the following two main functions:
 
