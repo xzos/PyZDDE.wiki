@@ -1,5 +1,11 @@
 ***
 
+###June 18, 2015: Updated to version 1.1.1
+PyZDDE installable package available through [PyPI](https://pypi.python.org/pypi/PyZDDE)
+
+
+***
+
 ###June 7, 2015: Updated to version 1.1.00
 
 #####New features 
