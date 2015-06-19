@@ -1,6 +1,6 @@
 Welcome to the Wiki page of PyZDDE.
 
-## Index
+##Index
 
 * [Getting started](https://github.com/indranilsinharoy/PyZDDE/wiki#getting-started)
 * [Using PyZDDE interactively](https://github.com/indranilsinharoy/PyZDDE/wiki/Using-PyZDDE-interactively)
@@ -16,12 +16,18 @@ Welcome to the Wiki page of PyZDDE.
 
 ***
 
-## Getting started
+##Getting started
 [**Please note** _The amount of text in this page is not proportional to the amount of work required for getting started. The instructions here are as detailed as possible; the actual time of getting started is just a small fraction of the amount of text you see here_.]
 
-### Downloading the PyZDDE Code
+###Installing PyZDDE
 
-Currently, the PyZDDE toolbox is NOT in the form of a conventional Python package. In order to use it, please download the toolbox to a local directory. See the following set of instructions on how to quickly start using PyZDDE.
+If you just want to use PyZDDE, you may quickly download the installable package from PyPI. This is perhaps the easiest way of getting started. The PyZDDE package will be installed in ``prefix\Lib\site-packages`` directory (e.g. in ``C:\Python27\Lib\site-packages``). The installation process is described [here](https://github.com/indranilsinharoy/PyZDDE#install-pyzdde-from-pypi)
+
+###Downloading the PyZDDE Code (if you don't want to install)
+
+[Please fork the repository if you would like to contribute]
+
+If you want to just use the latest version of the toolbox without installing, download it to a local directory. See the following set of instructions on how to quickly start using PyZDDE.
 
 1. Link to PyZDDE repository @ GitHub https://github.com/indranilsinharoy/PyZDDE
 
@@ -45,9 +51,9 @@ Currently, the PyZDDE toolbox is NOT in the form of a conventional Python packag
      
 
 
-### Using PyZDDE
+#####Using PyZDDE after downloading
 
-In order to use PyZDDE in with your scripts, you need to import the ``zdde`` module. This requires that the Python interpreter is able to find PyZDDE (the folder ``PyZDDE``) in its search path. Normally when python packages are installed, they are added to the site-packages directory inside the main python directory (for example, in <font color='blue'>C:\Python27\Lib\site-packages\ </font>). Since the current version of PyZDDE toolbox is not "distributable" (something for the future), you need to tell the Python interpreter about its whereabouts. This can be done in several different ways. I have described three here; please use the one suitable for you (I have used option 1 along with EPD distribution, Anaconda, and WinPython 2.7.x, 64-bit): 
+In order to use PyZDDE in with your scripts, you need to import the ``zdde`` module. This requires that the Python interpreter is able to find PyZDDE (the folder ``PyZDDE``) in its search path. Normally when python packages are installed, they are added to the site-packages directory inside the main python directory (for example, in <font color='blue'>C:\Python27\Lib\site-packages\ </font>). Since (I assume that) you have not installed the package, you need to tell the Python interpreter about its whereabouts. This can be done in several different ways. I have described three here; please use the one suitable for you (I have used option 1 along with EPD distribution, Anaconda, and WinPython 2.7.x, 64-bit): 
 
 
 * [<font color='red'>Option 1</font>]: If you are using any of the Scientific Python distribution EPD/Canopy, Anaconda or WinPython, then create a Windows environment variable (under the "USER VARIABLES"!!) called 'PYTHONPATH' and set its value to the directory where the PyZDDE folder resides (for example, C:\PyZDDE;). Note that you can add more than one value to this variable separated by semi-colons. If you have any doubt please see this [stackoverflow](http://stackoverflow.com/questions/3701646/how-to-add-to-the-pythonpath-in-windows-7/4855685#4855685) answer. To verify whether or not the Python interpreter is able to see this path, open IPython QtConsole (or any other Python shell), import the systems module (``import sys``) and list the path (``sys.path``).   
@@ -85,15 +91,14 @@ link = pyz.createLink()
 
 ```
    
-Note that this process of manually adding the PyZDDE path is temporary. Once the first "distribution" version is ready, the path need not be added explicitly.   
 
-### Other settings
 
-1. PUSH LENS PERMISSION: All operations through the DDE affect the lens in the DDE server (except for array ray tracing). In order to copy the lens from the DDE server to the Zemax application window/LDE, you need to "push" the lens from the server to the LDE. TO do so, please enable the option "Allow Extensions to Push Lenses", under File->Preferences->Editors tab.
-2. ANSI/UNICODE TEXT ENCODING: PyZDDE supports both ANSI and UNICODE text from Zemax. Please set the appropriate text encoding in PyZDDE to by calling module function `pyz.setTextEncoding(text_encoding)` (assuming that PyZDDE was imported as `import pyzdde.zdde as pyz`). By default, UNICODE text encoding is set in PyZDDE. You can check the current text encoding by calling `pyz.getTextEncoding()` function. Please note that you need to do this only when you change the text setting in Zemax and not for every session.
-3. PURE NSC MODE: If want to work on an optical design in pure NSC mode, please start ZEMAX in pure NSC mode before initiating the communication with PyZDDE. There is no way to switch the ZEMAX mode using external interfaces.
+#####Other settings
 
-### Brief description about the communication process
+Please see the description [here](https://github.com/indranilsinharoy/PyZDDE#initial-setup)
+
+###Brief description about the communication process
+
 Zemax maintains a separate copy of a lens in the DDE server and all processing/modifications using any external application (including Python/PyZDDE) is done to the lens residing in the DDE server. The lens (if any) in the LDE is not modified by the DDE calls. One can of course move the lens in the DDE server to the LDE (using `zPushLens`) or move the lens in the LDE to the DDE server (using `zGetRefresh`).
 
 The basic sequence of steps for accessing ZEMAX (the DDE server) from Python (the DDE client) are as follows:
@@ -112,7 +117,7 @@ The figure below illustrates the above process.
 
 ![schematic of DDE communication](https://raw.githubusercontent.com/indranilsinharoy/PyZDDE/master/Doc/Images/DDEComm.png)
  
-#### <font color="#1E90FF">Example</font>
+###<font color="#1E90FF">Example</font>
 
 Once the PyZDDE path has been added to the Python search-path, please <b>start Zemax</b>.
 
@@ -126,12 +131,10 @@ import os
 import matplotlib.pyplot as plt
 import pyzdde.zdde as pyz
 
-# file path
-zDir = "Documents\\ZEMAX\\Samples\\Sequential\\Objectives" 
-zmxfile = 'Cooke 40 degree field.zmx'
-filename = os.path.join(os.path.expanduser('~'), zDir, zmxfile)
-
 ln = pyz.createLink()
+filename = os.path.join(ln.zGetPath()[1], 'Sequential', 'Objectives', 
+                        'Cooke 40 degree field.zmx')
+# Load a lens file into the ZEMAX DDE server
 ln.zLoadFile(filename)
 
 hx, hy = 0.0, 0.4
