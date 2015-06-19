@@ -89,8 +89,8 @@ Note that this process of manually adding the PyZDDE path is temporary. Once the
 
 ### Other settings
 
-1. PUSH LENS PERMISSION: All operations through the DDE affect the lens in the DDE server. In order to copy the lens from the DDE server to the Zemax application window/LDE, you need to "push" the lens from the server to the LDE. TO do so, please enable the option "Allow Extensions to Push Lenses", under File->Preferences->Editors tab.
-2. ANSI/UNICODE TEXT ENCODING: PyZDDE supports both ANSI and UNICODE text from Zemax. Please set the appropriate text encoding in PyZDDE to by calling module function `pyz.setTextEncoding(text_encoding)` (assuming that PyZDDE was imported as `import pyzdde.zdde as pyz`). By default, ANSI text encoding is set in PyZDDE. You can check the current text encoding by calling `pyz.getTextEncoding()` function. Please note that you need to do this only when you change the text setting in Zemax and not for every session.
+1. PUSH LENS PERMISSION: All operations through the DDE affect the lens in the DDE server (except for array ray tracing). In order to copy the lens from the DDE server to the Zemax application window/LDE, you need to "push" the lens from the server to the LDE. TO do so, please enable the option "Allow Extensions to Push Lenses", under File->Preferences->Editors tab.
+2. ANSI/UNICODE TEXT ENCODING: PyZDDE supports both ANSI and UNICODE text from Zemax. Please set the appropriate text encoding in PyZDDE to by calling module function `pyz.setTextEncoding(text_encoding)` (assuming that PyZDDE was imported as `import pyzdde.zdde as pyz`). By default, UNICODE text encoding is set in PyZDDE. You can check the current text encoding by calling `pyz.getTextEncoding()` function. Please note that you need to do this only when you change the text setting in Zemax and not for every session.
 3. PURE NSC MODE: If want to work on an optical design in pure NSC mode, please start ZEMAX in pure NSC mode before initiating the communication with PyZDDE. There is no way to switch the ZEMAX mode using external interfaces.
 
 ### Brief description about the communication process
