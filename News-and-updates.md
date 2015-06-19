@@ -3,6 +3,8 @@
 ###June 18, 2015: Updated to version 1.1.1
 PyZDDE installable package available through [PyPI](https://pypi.python.org/pypi/PyZDDE)
 
+######Other changes
+The default text encoding was changed from 'ascii' to 'unicode' to reflect the default behaviour of latest OpticStudio.
 
 ***
 
