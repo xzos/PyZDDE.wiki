@@ -33,7 +33,9 @@ Please review the examples below to see how the above functions work.
 
 As a measure of performance gain, Figure 1 compares the execution time for tracing large set of rays using array ray tracing with the total time required for tracing the corresponding set of rays that were traced using ``zGetTrace()`` (i.e. using a DDE call for every ray) for multiple sets of rays.  We have used the standard Cooke Triplet 40 degree field lens file for this experiment. Please note that execution times will vary depending upon the specific system’s hardware and software configuration.  
 
-[placeholder for Figure 1]
+<p align="center"><img src="https://raw.githubusercontent.com/indranilsinharoy/PyZDDE/master/Doc/Images/art_fig1.png" width="600"></p>
+*Figure 1: Comparison of execution times of array ray tracing vs single ray tracing per DDE call in two computing environments*. 
+            
 
 The y-axis, which represents the execution time in milliseconds, is logarithmically scaled. The x-axis denotes the number of rays traced. The solid lines represent the execution times on a 64-bit Win 7 running on 1.30GHz Intel® Core™ i5 (2 physical cores,  4 processors with HTT) with 16.0GB RAM and solid state memory. The dashed lines show execution times on a 64-bit Win 7 running on 1.73 GHz Intel® Core™ i7 (4 physical cores,  8 processors with HTT) with 8.0GB RAM and traditional HDD. The better performance in the dual-core i5 machine over the quad-core i7 machine is (most likely) due to the larger RAM and solid-state memory in the former. ``zGetTrace()`` makes a DDE call from Python to OpticStudio for every single ray traced. ``zGetTraceArray()``, which is the array-based equivalent of ``zGetTrace()``, accepts lists of ray parameters, creates the appropriate ray data structure and request OpticStudio to trace the rays in a single DDE call. As described earlier, ``zArrayTrace()`` is the core function that passes the ray data structure array to OpticStudio. It is used by ``zGetTraceArray()`` and other helper functions such as ``zGetTraceDirectArray()``, ``zGetPolTraceArray()``, etc. in the ``arraytrace`` module. The helper functions tend to be are slightly slower compared to ``zArrayTrace()`` because of the use of Python lists for passing ray parameters. The plot shows that there is a significant advantage of using array tracing functions for tracing large number of rays. For example, in our experiments, tracing 10609 rays using ``zArrayTrace()`` took about 0.53 seconds compared to 1 minute 52 seconds required for tracing the same number of rays using ``zGetTrace()``. That is over 200x improvement in performance. The graph also shows that while the execution time linearly increases with the number of rays for ``zGetTrace()`` function (traces a single ray per call), it remains quite steady with increase in the number of rays using the array ray tracing feature. Also, it must be kept in mind that speed is especially not a forte of Python. An extension using pure C-language (e.g. the ``ArrayDemo.c`` extension sample that is shipped with OpticStudio) takes under 50 milliseconds to trace 10500 rays. However, code development in Python is much faster, easier, and arguably much less error prone than writing code in C.
 
@@ -239,22 +241,30 @@ The last example shows how the array ray tracing module provides handy functiona
 
 Figure 2 shows a simple two mirror configuration derived from a [schwarzschild system](http://spie.org/x34462.xml). While the system is conceptually very simple (just two mirrors), it has an asymmetric field, and the spots vary significantly over the field. This is because it is an off-axis imaging system.
 
-[placeholder for Figure 2]
+<p align="center"><img src="https://raw.githubusercontent.com/indranilsinharoy/PyZDDE/master/Doc/Images/art_fig2.png"></p>
+*Figure 2: Two spherical concentric mirrors forming Schwarzschild system*.
+ 
 
 A custom Full Field Spot Diagram generated using the ``arraytrace`` module is shown in Figure 3 for a set of pre-defined fields. All the spots are shown on a single 2d plot. While the xy position of each spot is shown according to the actual position on the image plane, the magnification of each spot can be chosen for best visual appearance. For reference, a box of 25x25 microns is shown for each spot. The deformation of the spots over the field-of-view is clearly seen. This plot is very similar to the inbuilt “Full Field Spot Diagram” of OpticStudio. 
 
-[placeholder for Figure 3]
+<p align="center"><img src="https://raw.githubusercontent.com/indranilsinharoy/PyZDDE/master/Doc/Images/art_fig3.png" width="550"></p>
+*Figure 3: Full field spot diagram for predefined fields. Reference boxes are 25x25 microns*.
+
 
 We can create more fancy plots based on a certain need. For example, in Figure 4 we generate a grid of NxN field points and use array tracing to create spot diagrams for all field points on a single 2d figure. However, this time the magnification of each spot is adapted to its RMS radius. Again, for reference, the box shown on each spot is 25x25 microns. Furthermore, the rays in the spots are color coded by their radial pupil coordinate. We can immediately observe how the spots shrink/grow with decrease/increase in size of the aperture stop.  
 
-[placeholder for Figure 4]
+<p align="center"><img src="https://raw.githubusercontent.com/indranilsinharoy/PyZDDE/master/Doc/Images/art_fig4.png" width="550"></p>
+*Figure 4: Two spherical concentric mirrors forming Schwarzschild system. Reference boxes are 25x25 microns*.
 
 
 The last plot demonstrates how a denser grid of spot diagrams over the whole field can be used to generate encircled energy (EE) maps or RMS spot size maps. Figure 5 shows the radius of the spots in microns where 80% of the rays lie within. This can easily be adapted to calculate the EE within one pixel of a detector if desired. The plot was generated by calculating spot radii for a dense grid of spots over the field and interpolation. The spots that have been used for calculating the radii are shown as an overlay to the plot. Producing such plots by tracing one ray per DDE call would require enormously large amount of time. Generating all the plots in this example took about 12 seconds on average in our test computer which has just 8 GB RAM. 
   
 It should be emphasized that the general procedure – generate spot diagrams via the ``arraytrace`` module and plot them on a common canvas – also works for different configurations and/or wavelengths by simply adding a loop over the appropriate variable (configuration/wavelength). Therefore, the method also works for more complex optical systems such as spectrographs where the defined wavelengths depend on the configuration.
 
-[placeholder for Figure 5]
+<p align="center"><img src="https://raw.githubusercontent.com/indranilsinharoy/PyZDDE/master/Doc/Images/art_fig5.png" width="500"></p>
+*Figure 5: Two spherical concentric mirrors forming Schwarzschild system*.
+
+
 
 A more extensive repository of examples can be found within the “Examples” directory of PyZDDE. Few examples that demonstrate a specific aspect of the array ray tracing module (``arraytrace``) may be found at [Array ray tracing examples](https://github.com/indranilsinharoy/PyZDDE/wiki/Array-ray-tracing-examples).
 
@@ -275,5 +285,3 @@ The authors would like to thank Ian Rousseau for discussions and initial impleme
 
 ##Authors
 This document was authored by Indranil Sinharoy, and Julian Stuermer. 
-
-
