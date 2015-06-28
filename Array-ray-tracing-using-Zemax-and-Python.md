@@ -120,6 +120,159 @@ Listing of Array trace data
 We have compared the above output to that produced by “ArrayDemo.c” and found them to match. 
 
 
+###Example 2
+
+The second example is functionally equivalent to the first example, except that we use the ``zGetTraceArray()`` helper function. In order to use this function we construct two lists of the normalized pupil position coordinates px and py for the rays (441 rays in total), and pass the lists along with the ray count and wavelength number to the function. After tracing is done, the function returns 13 lists (if the ray tracing was successful) containing the ``error``, ``vig``, ``x``, ``y``, ``z``, ``l``, ``m``, ``n``, ``l2``, ``m2``, ``n2``, ``opd`` and ``intensity`` for each ray. We then print the result for the first 10 rays. It is also intended to show that the ``pyzdde.arraytrace`` module can be used independent of ``pyzdde.zdde`` module. Since we are not using the ``pyzdde.zdde`` module we cannot load a lens file programmatically. Therefore, this example assumes that a lens file (the Cook triplet 40 degree field in this case) was manually loaded into OpticStudio before executing the program. The example shows how convenient it is to simply call ``zGetTraceArray()`` instead of trying to construct the ray data array and retrieve tracing data from the structure after the tracing finished. It also demonstrates the ease with which we can perform array ray tracing in OpticStudio using the external interface.
+
+```python
+from __future__ import print_function, division
+import pyzdde.arraytrace as at  # Module for array ray tracing
+from os import path
+from math import sqrt as sqrt
+
+numRays = 21**2  # 441 rays will be traced
+radius = int(sqrt(numRays)/2)
+
+flatGrid = [(x/(2*radius),y/(2*radius)) for x in xrange(-radius, radius + 1, 1)
+                    for y in xrange(-radius, radius + 1, 1)]
+
+px = [e[0] for e in flatGrid]  
+py = [e[1] for e in flatGrid] 
+
+rd = at.zGetTraceArray(numRays=numRays, px=px, py=py, waveNum=1)
+
+if rd not in [-1, -999, -998]:
+    print("{:^7} {:^7} {:^9} {:^5} {:^5} {:^9} {:^7} {:^6} {:^7}"
+          .format('px', 'py', 'error', 'x', 'y', 'l', 'm', 'n', 'intensity'))
+    for i in range(10):
+        print("{:7.3f} {:7.3f} {:5d} {:7.3f} {:7.3f} {:7.3f} {:7.3f} {:7.3f} {:7.3f}"
+              .format(px[i], py[i], rd[0][i], rd[2][i], rd[3][i], 
+                      rd[5][i], rd[6][i], rd[7][i], rd[12][i]))
+else:
+    print("Error in ray tracing")
+```
+
+Output from the above code:
+
+```
+ px         py    error  x       y       l       m       n    intensity
+ -0.500  -0.500     0  -0.003  -0.003   0.050   0.050   0.997   1.000
+ -0.500  -0.450     0  -0.004  -0.003   0.050   0.045   0.998   1.000
+ -0.500  -0.400     0  -0.004  -0.003   0.050   0.040   0.998   1.000
+ -0.500  -0.350     0  -0.005  -0.003   0.050   0.035   0.998   1.000
+ -0.500  -0.300     0  -0.005  -0.003   0.050   0.030   0.998   1.000
+ -0.500  -0.250     0  -0.005  -0.003   0.050   0.025   0.998   1.000
+ -0.500  -0.200     0  -0.006  -0.002   0.050   0.020   0.999   1.000
+ -0.500  -0.150     0  -0.006  -0.002   0.050   0.015   0.999   1.000
+ -0.500  -0.100     0  -0.006  -0.001   0.050   0.010   0.999   1.000
+ -0.500  -0.050     0  -0.006  -0.001   0.050   0.005   0.999   1.000
+```
+
+The usage pattern of the helper functions ``zGetTraceDirectArray()``, ``zGetPolTraceArray()``, and ``zGetPolTraceDirectArray()`` are very similar to ``zGetTraceArray()``. 
+
+###Example 3
+
+In our next example, we explore the fifth mode of array ray tracing, which is provided by the function ``zGetNSCTraceArray()``. This mode is used for tracing rays inside of a non-sequential group. It is different from the other modes in that only one ray is specified to the function; however, the ray may split or scatter into multiple paths and the function returns the entire tree of ray data. The example considered below is a Python version of the example “NSCTraceDemo.c” provided by Zemax (found in C:\Program Files\Zemax OpticStudio\Extend). It assumes that a NSC model is pre-loaded into OpticStudio. For this example, the model “Example 3 Grating Splits up Color.zmx” (from …\ZEMAX\Samples\Non-sequential\Colorimetry) was used.    
+
+```python
+from __future__ import print_function, division
+import os as os
+import pyzdde.arraytrace as at  
+import pyzdde.zdde as pyz
+
+ln = pyz.createLink()
+ln.zGetRefresh()
+zmxfile = os.path.split(ln.zGetFile())[1]
+
+# Get maximum number of segments
+maxSeg = ln.zGetNSCSettings().maxSeg
+
+# limit the number maximum number of segments to 50
+nMaxSeg = maxSeg if maxSeg < 50 else 50
+
+# Trace a single in NSC mode with polarization and splitting, but no scattering.
+rayData = at.zGetNSCTraceArray(n=1, Eyr=1.0, intensity=1, surf=1, usePolar=1,
+                               split=1, nMaxSegments=50)
+
+# Print the output
+print("Listing of NSC Trace data:")
+print("{:^4} {:^4} {:^4} {:^6} {:^4} {:^14} {:^14} {:^14} {:^12}"
+      .format('seg#', 'Prnt', 'Levl', 'In', 'Hit', 'X', 'Y', 'Z', 'Intensity'))
+
+totalSegments = len(rayData)
+for i, seg in enumerate(rayData):
+    segLevel = seg.segment_level
+    segParent = seg.segment_parent
+    insideOf = seg.inside_of
+    hitObj = seg.hit_object
+    x, y, z, l, m, n = seg.x, seg.y, seg.z, seg.l, seg.m, seg.n
+    intensity = seg.intensity
+    opl = seg.opl
+    print("{:4d} {:4d} {:4d} {:4d} {:4d} {:15.6E} {:15.6E} {:15.6E} {:8.4f}"
+           .format(i+1, segParent, segLevel, insideOf, hitObj, x, y, z, intensity))
+
+ln.close()
+```
+
+Output from running the above code:
+
+```
+Listing of NSC Trace data:
+seg#   Prnt     Levl    In    Hit       X               Y              Z          Intensity  
+   1      0       1      0     2    0.000000E+00    0.000000E+00    5.000000E+00   1.0000
+   2      1       2      2     2    1.435769E-01    0.000000E+00    5.500000E+00   0.3300
+   3      2       3      0     3    4.307306E+00    0.000000E+00    2.000000E+01   0.3300
+   4      1       2      2     2    0.000000E+00    0.000000E+00    5.500000E+00   0.3300
+   5      4       3      0     3    0.000000E+00    0.000000E+00    2.000000E+01   0.3300
+   6      1       2      2     2   -1.435769E-01    0.000000E+00    5.500000E+00   0.3300
+   7      6       3      0     3   -4.307306E+00    0.000000E+00    2.000000E+01   0.3300
+   8      1       2      0     0    5.520000E-01    0.000000E+00    3.077685E+00   0.3300
+   9      1       2      0     0    0.000000E+00    0.000000E+00    3.000000E+00   0.3300
+  10     1       2      0     0   -5.520000E-01    0.000000E+00    3.077685E+00   0.3300
+```
+
+Again, we have compared the above output to that produced by “NSCTraceDemo.c” and found them to match. 
+
+###Example 4
+
+The last example shows how the array ray tracing module provides handy functionality in assessing the performance of an optical system. This example makes use of NumPy and Matplotlib, which are two common Python packages in scientific computation. Please refer to the implementation for more information (in order to save space, the Python script and the lens design files are provided as attachments to this article).
+Figure 2 shows a simple two mirror configuration derived from a [schwarzschild system](http://spie.org/x34462.xml). While the system is conceptually very simple (just two mirrors), it has an asymmetric field, and the spots vary significantly over the field. This is because it is an off-axis imaging system.
+
+[placeholder for Figure 2]
+
+A custom Full Field Spot Diagram generated using the ``arraytrace`` module is shown in Figure 3 for a set of pre-defined fields. All the spots are shown on a single 2d plot. While the xy position of each spot is shown according to the actual position on the image plane, the magnification of each spot can be chosen for best visual appearance. For reference, a box of 25x25 microns is shown for each spot. The deformation of the spots over the field-of-view is clearly seen. This plot is very similar to the inbuilt “Full Field Spot Diagram” of OpticStudio. 
+
+[placeholder for Figure 3]
+
+We can create more fancy plots based on a certain need. For example, in Figure 4 we generate a grid of NxN field points and use array tracing to create spot diagrams for all field points on a single 2d figure. However, this time the magnification of each spot is adapted to its RMS radius. Again, for reference, the box shown on each spot is 25x25 microns. Furthermore, the rays in the spots are color coded by their radial pupil coordinate. We can immediately observe how the spots shrink/grow with decrease/increase in size of the aperture stop.  
+
+[placeholder for Figure 4]
 
 
-      
+The last plot demonstrates how a denser grid of spot diagrams over the whole field can be used to generate encircled energy (EE) maps or RMS spot size maps. Figure 5 shows the radius of the spots in microns where 80% of the rays lie within. This can easily be adapted to calculate the EE within one pixel of a detector if desired. The plot was generated by calculating spot radii for a dense grid of spots over the field and interpolation. The spots that have been used for calculating the radii are shown as an overlay to the plot. Producing such plots by tracing one ray per DDE call would require enormously large amount of time. Generating all the plots in this example took about 12 seconds on average in our test computer which has just 8 GB RAM. 
+  
+It should be emphasized that the general procedure – generate spot diagrams via the ``arraytrace`` module and plot them on a common canvas – also works for different configurations and/or wavelengths by simply adding a loop over the appropriate variable (configuration/wavelength). Therefore, the method also works for more complex optical systems such as spectrographs where the defined wavelengths depend on the configuration.
+
+[placeholder for Figure 5]
+
+A more extensive repository of examples can be found within the “Examples” directory of PyZDDE. Few examples that demonstrate a specific aspect of the array ray tracing module (``arraytrace``) may be found at [Array ray tracing examples](https://github.com/indranilsinharoy/PyZDDE/wiki/Array-ray-tracing-examples).
+
+##Implementation
+
+Zemax provides a C-language reference implementation of a DDE client, called "zclient.c". The current version of the ``arraytrace`` module was created using ctypes to wrap a modified version of "zclient.c". As a result, the array tracing module is really a standalone module. Unlike the other features of PyZDDE, the user is not required to establish an explicit DDE link object to communicate with OpticStudio as it was demonstrated in the second example above.
+  
+As PyZDDE aims to use modules only from the standard Python library, NumPy was deliberately not used in ``arraytrace`` module. However, if desired, the user can use NumPy arrays to create the ray data structure array and pass it to OpticStudio using the function ``zArrayTrace()``. Another option is to convert the NumPy arrays to lists (e.g. using the ``tolist()`` method) before passing the arrays to the helper functions for array ray tracing as demonstrated in the fourth example in this article.
+  
+At the time of this writing, emphasis was given to the correctness of the function rather than performance. Future versions may have improved performance. 
+
+##Final thoughts
+
+We introduced the ``arraytrace`` module of PyZDDE, and demonstrated that we can expect large performance gains when tracing large number of rays using the array tracing feature provided by OpticStudio. We have also shown that it is relatively easy to setup and execute array tracing using the helper functions in the module. 
+
+##Acknowledgements
+The authors would like to thank Ian Rousseau for discussions and initial implementation ideas about the array ray tracing module. 
+
+##Authors
+This document was authored by Indranil Sinharoy, and Julian Stuermer. 
+
+
