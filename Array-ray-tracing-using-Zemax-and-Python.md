@@ -40,7 +40,7 @@ The y-axis, which represents the execution time in milliseconds, is logarithmica
 ##Examples
 Here we present few examples of the array ray tracing functions from the ``arraytrace`` module in PyZDDE. 
 
-###Example 1
+####Example 1
 
 The first example we consider emulates the “ArrayDemo.c” demo provided by OpticStudio. This will also allow us to verify the output of the core function with the reference provided by OpticStudio. Additionally, it demonstrate the use of the two core functions – ``zArrayTrace()`` and ``getRayDataArray()``. Note that the ``arraytrace`` module is standalone that can be used without creating an explicit DDE link. This is because the ``zArrayTrace()`` function creates a separate DDE link for passing and retrieving ray data to/from OpticStudio. The ray tracing is performed on a lens file present in the lens-data-editor (LDE) in OpticStudio. In this example, we use the zdde module only for loading and pushing the lens file into the LDE, which could have been done manually as well.  The Python script for tracing 441 rays is shown below. Several of the ray traced data are outputted to a text file called ``arrayTraceOutput.txt``.   
 
@@ -120,7 +120,7 @@ Listing of Array trace data
 We have compared the above output to that produced by “ArrayDemo.c” and found them to match. 
 
 
-###Example 2
+####Example 2
 
 The second example is functionally equivalent to the first example, except that we use the ``zGetTraceArray()`` helper function. In order to use this function we construct two lists of the normalized pupil position coordinates px and py for the rays (441 rays in total), and pass the lists along with the ray count and wavelength number to the function. After tracing is done, the function returns 13 lists (if the ray tracing was successful) containing the ``error``, ``vig``, ``x``, ``y``, ``z``, ``l``, ``m``, ``n``, ``l2``, ``m2``, ``n2``, ``opd`` and ``intensity`` for each ray. We then print the result for the first 10 rays. It is also intended to show that the ``pyzdde.arraytrace`` module can be used independent of ``pyzdde.zdde`` module. Since we are not using the ``pyzdde.zdde`` module we cannot load a lens file programmatically. Therefore, this example assumes that a lens file (the Cook triplet 40 degree field in this case) was manually loaded into OpticStudio before executing the program. The example shows how convenient it is to simply call ``zGetTraceArray()`` instead of trying to construct the ray data array and retrieve tracing data from the structure after the tracing finished. It also demonstrates the ease with which we can perform array ray tracing in OpticStudio using the external interface.
 
@@ -170,7 +170,7 @@ Output from the above code:
 
 The usage pattern of the helper functions ``zGetTraceDirectArray()``, ``zGetPolTraceArray()``, and ``zGetPolTraceDirectArray()`` are very similar to ``zGetTraceArray()``. 
 
-###Example 3
+####Example 3
 
 In our next example, we explore the fifth mode of array ray tracing, which is provided by the function ``zGetNSCTraceArray()``. This mode is used for tracing rays inside of a non-sequential group. It is different from the other modes in that only one ray is specified to the function; however, the ray may split or scatter into multiple paths and the function returns the entire tree of ray data. The example considered below is a Python version of the example “NSCTraceDemo.c” provided by Zemax (found in C:\Program Files\Zemax OpticStudio\Extend). It assumes that a NSC model is pre-loaded into OpticStudio. For this example, the model “Example 3 Grating Splits up Color.zmx” (from …\ZEMAX\Samples\Non-sequential\Colorimetry) was used.    
 
@@ -233,9 +233,10 @@ seg#   Prnt     Levl    In    Hit       X               Y              Z        
 
 Again, we have compared the above output to that produced by “NSCTraceDemo.c” and found them to match. 
 
-###Example 4
+####Example 4
 
 The last example shows how the array ray tracing module provides handy functionality in assessing the performance of an optical system. This example makes use of NumPy and Matplotlib, which are two common Python packages in scientific computation. Please refer to the implementation for more information (in order to save space, the Python script and the lens design files are provided as attachments to this article).
+
 Figure 2 shows a simple two mirror configuration derived from a [schwarzschild system](http://spie.org/x34462.xml). While the system is conceptually very simple (just two mirrors), it has an asymmetric field, and the spots vary significantly over the field. This is because it is an off-axis imaging system.
 
 [placeholder for Figure 2]
