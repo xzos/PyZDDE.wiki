@@ -251,7 +251,7 @@ A custom Full Field Spot Diagram generated using the ``arraytrace`` module is sh
 *Figure 3: Full field spot diagram for predefined fields. Reference boxes are 25x25 microns*.
 
 
-We can create more fancy plots based on a certain need. For example, in Figure 4 we generate a grid of NxN field points and use array tracing to create spot diagrams for all field points on a single 2d figure. However, this time the magnification of each spot is adapted to its RMS radius. Again, for reference, the box shown on each spot is 25x25 microns. Furthermore, the rays in the spots are color coded by their radial pupil coordinate. We can immediately observe how the spots shrink/grow with decrease/increase in size of the aperture stop.  
+We can create more fancy plots based on a certain need. For example, in Figure 4 we generate a grid of NxN field points and use array tracing to create spot diagrams for all field points on a single 2d figure. However, this time the magnification of each spot is adapted to its RMS radius. Again, for reference, the box shown on each spot is 25x25 microns. Furthermore, the rays in the spots are color coded by their radial pupil coordinate. We can immediately observe how the spots shrink/ grow with decrease/ increase in size of the aperture stop.  
 
 <p align="center"><img src="https://raw.githubusercontent.com/indranilsinharoy/PyZDDE/master/Doc/Images/art_fig4.png" width="550"></p>
 *Figure 4: Two spherical concentric mirrors forming Schwarzschild system. Reference boxes are 25x25 microns*.
@@ -283,4 +283,4 @@ We introduced the ``arraytrace`` module of PyZDDE, and demonstrated that we can 
 The authors would like to thank Ian Rousseau for discussions and initial implementation ideas about the array ray tracing module. 
 
 ##Authors
-This document was authored by Indranil Sinharoy, and Julian Stuermer. 
+This article is authored by Indranil Sinharoy, and Julian Stuermer. 
