@@ -237,7 +237,7 @@ Again, we have compared the above output to that produced by â€œNSCTraceDemo.câ€
 
 ####Example 4
 
-The last example shows how the array ray tracing module provides handy functionality in assessing the performance of an optical system. This example makes use of NumPy and Matplotlib, which are two common Python packages in scientific computation. Please refer to the implementation for more information (in order to save space, the Python script and the lens design files are provided as attachments to this article).
+The last example shows how the array ray tracing module provides handy functionality in assessing the performance of an optical system. This example makes use of NumPy and Matplotlib, which are two common Python packages in scientific computation. Please refer to the [implementation](https://github.com/indranilsinharoy/PyZDDE/blob/master/Examples/Scripts/concentricSpheres.py) for more information.
 
 Figure 2 shows a simple two mirror configuration derived from a [schwarzschild system](http://spie.org/x34462.xml). While the system is conceptually very simple (just two mirrors), it has an asymmetric field, and the spots vary significantly over the field. This is because it is an off-axis imaging system.
 
