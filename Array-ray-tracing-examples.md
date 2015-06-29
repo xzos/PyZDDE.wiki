@@ -1,5 +1,7 @@
 The array ray tracing module ``pyzdde.arraytrace`` provides useful functions for performing bulk ray tracing as described in the Zemax manual. 
 
+Please refer to the wiki article [Array ray tracing using Zemax and Python](https://github.com/indranilsinharoy/PyZDDE/wiki/Array-ray-tracing-using-Zemax-and-Python) for a better understanding of the array ray tracing module in PyZDDE.
+
 
 ## Examples: 
 
