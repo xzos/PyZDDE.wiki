@@ -1,5 +1,39 @@
 ***
 
+###July 25, 2015: Updated to version 2.0.0
+
+1. Added the following NSC helper functions:
+    * `zSetNSCPositionTuple()`
+    * `zInsertNSCSourceEllipse()`
+    * `zInsertNSCSourceRectangle()`
+    * `zInsertNSCEllipse()`
+    * `zInsertNSCRectangle()`
+    * `zInsertNSCDetectorRectangle()`
+    * `zNSCDetectorClear()`
+
+2. Removed asymmetry in several function parameters names. PLEASE NOTE that this change has the potential of breaking existing code. However, I hope that in the long run these changes will be beneficial as it provides a much cleaner and uniform parameter-naming scheme. The following list shows the parameters that were renamed in several functions.
+
+    * `surfaceNumber` ==> `surfNum`
+    * `objectNumber` ==> `objNum`
+    * `surfNumber` ==> `surfNum`
+    * `objNumber` ==> `objNum`
+    * `detectorObjNum` ==> `detectNum`
+    * `faceNumber` ==> `faceNum`
+    * `paramNumber` ==> `paramNum`
+    * `parameter` ==> `param`
+    * `operandNumber` ==> `operNum`
+    * `columnNumber` ==> `colNum`
+    * `configNumber` ==> `configNum`
+    * `bufferNumber` ==> `bufferNum`
+    * `dataNumber` ==> `dataNum`
+    * `windowNumber` ==> `windowNum`
+    * `apertureValue` ==> `aperVal` 
+    * `settingsFileName` ==> `settingsFile`
+    * `objNumSrc` ==> `srcNum`
+ 
+
+***
+
 ###June 18, 2015: Updated to version 1.1.1
 PyZDDE installable package available through [PyPI](https://pypi.python.org/pypi/PyZDDE)
 
