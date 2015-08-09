@@ -1,6 +1,6 @@
 Apart from the items listed in the issues page, the following are things to do in future.
 
-&#x2611; Packaging, installer and upload to PyPI.
+&#x2611; Packaging, installer and upload to PyPI. (DONE)
 
 &#x2610; Finish unit-test for all functions.
 
