@@ -1,5 +1,10 @@
 ***
 
+###September 01, 2015: Updated to version 2.0.1
+No significant update between 2.0.0 and 2.0.1. (The minor version number needed to be bumped in order to fix a README.rst rendering problem in the PyPI website)
+
+***
+
 ###July 25, 2015: Updated to version 2.0.0
 
 1. Added the following NSC helper functions:
