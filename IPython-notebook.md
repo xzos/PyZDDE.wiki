@@ -9,4 +9,7 @@ Here are some example IPython notebooks using PyZDDE to communicate with Zemax. 
 2. [Notes on ``ipzCaptureWindow()`` and ``ipzCaptureWindowLQ()`` functions for embedding Zemax graphics into notebooks](http://nbviewer.ipython.org/github/indranilsinharoy/PyZDDE/blob/master/Examples/IPNotebooks/01%20Notes%20on%20ipzCaptureWindow%20functions.ipynb)
 
 3. [Simple fiber coupling analysis using Zemax's POP](http://nbviewer.ipython.org/github/indranilsinharoy/PyZDDE/blob/master/Examples/IPNotebooks/02%20Simple%20fiber%20coupling%20analysis%20using%20Zemax%27s%20POP.ipynb)
+
+4. [Speckle generation using Zemax's Grid Sag Surface]
+(http://nbviewer.ipython.org/github/indranilsinharoy/PyZDDE/blob/master/Examples/IPNotebooks/03%20Generation%20of%20Speckle%20using%20Zemax%20Grid%20Sag%20Surface.ipynb)
  
