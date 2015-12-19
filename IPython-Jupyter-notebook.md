@@ -11,7 +11,7 @@ This page showcases some examples of using PyZDDE with Zemax within the notebook
 
 2. [Notes on ``ipzCaptureWindow()`` and ``ipzCaptureWindowLQ()`` functions for embedding Zemax graphics into notebooks](http://nbviewer.ipython.org/github/indranilsinharoy/PyZDDE/blob/master/Examples/IPNotebooks/01%20Notes%20on%20ipzCaptureWindow%20functions.ipynb) -- shows how to use the two functions to directly import graphics windows from Zemax into the notebook.
 
-### Application showcases
+#### Application showcases
  
 1. [Simple fiber coupling analysis using Zemax's POP](http://nbviewer.ipython.org/github/indranilsinharoy/PyZDDE/blob/master/Examples/IPNotebooks/02%20Simple%20fiber%20coupling%20analysis%20using%20Zemax%27s%20POP.ipynb) -- demonstrates how to access Zemax's POP analysis features using PyZDDE. 
 
