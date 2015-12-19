@@ -4,7 +4,7 @@ Welcome to the Wiki page of PyZDDE.
 
 * [Getting started](https://github.com/indranilsinharoy/PyZDDE/wiki#getting-started)
 * [Using PyZDDE interactively](https://github.com/indranilsinharoy/PyZDDE/wiki/Using-PyZDDE-interactively)
-* [Using PyZDDE with IPython/Jupyter notebook] (https://github.com/indranilsinharoy/PyZDDE/wiki/IPython-Jupyter-notebook)
+* [Using PyZDDE within IPython/Jupyter notebook] (https://github.com/indranilsinharoy/PyZDDE/wiki/IPython-Jupyter-notebook)
 * [Array ray tracing using Zemax and Python](https://github.com/indranilsinharoy/PyZDDE/wiki/Array-ray-tracing-using-Zemax-and-Python)
 * [Array ray tracing examples](https://github.com/indranilsinharoy/PyZDDE/wiki/Array-ray-tracing-examples)
 * [Why Python, and what if I have never coded in Python?](https://github.com/indranilsinharoy/PyZDDE/wiki/Why-Python,-and-what-if-I-have-never-coded-in-Python%3F)
