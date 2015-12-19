@@ -2,7 +2,7 @@
 
 The [IPython/Jupyter notebook] (http://ipython.readthedocs.org/en/stable/) is a great tool for numerical computing, exploratory analysis, documenting thoughts and research processes, knowledge sharing and teaching. 
 
-The following notebooks are examples of using PyZDDE with Zemax within the notebook environment (more to added over time):
+The following notebooks are examples of using PyZDDE with Zemax within the notebook environment (more to be added over time):
 
 1. [Using ZEMAX and PyZDDE with IPython notebook] (http://nbviewer.ipython.org/github/indranilsinharoy/PyZDDE/blob/master/Examples/IPNotebooks/00%20Using%20ZEMAX%20and%20PyZDDE%20with%20IPython%20notebook.ipynb) -- introduces basic capabilities of PyZDDE.
 
