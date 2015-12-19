@@ -1,4 +1,4 @@
-## <font color="#FF6347">Using PyZDDE with IPython/Jupyter Notebook</font>
+## <font color="#FF6347">Using PyZDDE within IPython/Jupyter Notebook</font>
 
 The [IPython/Jupyter notebook] (http://ipython.readthedocs.org/en/stable/) is a great tool for numerical computing, exploratory analysis, documenting thoughts and research processes, knowledge sharing and teaching. 
 
