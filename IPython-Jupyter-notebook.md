@@ -5,7 +5,7 @@ The [IPython/Jupyter notebook] (http://ipython.readthedocs.org/en/stable/) is a 
 This page showcases some examples of using PyZDDE with Zemax within the notebook environment (more to be added over time).
 
 
-### Basic, general examples
+#### Basic, general examples
 
 1. [Using ZEMAX and PyZDDE with IPython notebook] (http://nbviewer.ipython.org/github/indranilsinharoy/PyZDDE/blob/master/Examples/IPNotebooks/00%20Using%20ZEMAX%20and%20PyZDDE%20with%20IPython%20notebook.ipynb) -- introduces basic capabilities of PyZDDE.
 
